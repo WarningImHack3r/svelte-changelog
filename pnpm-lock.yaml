@@ -157,11 +157,11 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.15.0(jiti@2.7.0))
       '@octokit/graphql-schema':
-        specifier: ^15.26.1
-        version: 15.26.1
+        specifier: ^16.0.0
+        version: 16.0.0
       '@octokit/types':
-        specifier: ^18.0.0
-        version: 18.0.0
+        specifier: ^19.0.0
+        version: 19.0.0
       '@posthog/rollup-plugin':
         specifier: ^1.6.4
         version: 1.6.4(rollup@4.68.3)
@@ -238,8 +238,8 @@ importers:
         specifier: ^1.1.2
         version: 1.1.2(vite@8.3.8)
       vite-plugin-lucide-preprocess:
-        specifier: ^1.15.0
-        version: 1.15.0(rolldown@1.3.2)(rollup@4.68.3)(vite@8.3.8)
+        specifier: ^2.0.0
+        version: 2.0.0(rolldown@1.3.2)(rollup@4.68.3)(vite@8.3.8)
 
 packages:
 
@@ -604,8 +604,8 @@ packages:
     resolution: {integrity: sha512-iXa654H3yFafF/ieHkukfbgWo2rmXD2ceD0ZOtrPhw1bc3FDch1d9N/TNs0FQ1/cIbwb7kspUX8jzIs8nzb9DQ==}
     engines: {node: '>= 20'}
 
-  '@octokit/graphql-schema@15.26.1':
-    resolution: {integrity: sha512-RFDC2MpRBd4AxSRvUeBIVeBU7ojN/SxDfALUd7iVYOSeEK3gZaqR2MGOysj4Zh2xj2RY5fQAUT+Oqq7hWTraMA==}
+  '@octokit/graphql-schema@16.0.0':
+    resolution: {integrity: sha512-PBlyNm5nXoz69XMBygjaotDtUQiv+ekLfDB4ixrpc+8KZ3zLyi8rlTmkx0EQhsTyYJZVKMBAu4+wxPssnvRRHQ==}
 
   '@octokit/graphql@9.0.5':
     resolution: {integrity: sha512-bt/hm03LeU6Vy7FwTrkkC9p3XGT/lBwClglMqxBSe5/q0E5CdJTXeAqEI0vlw89/LF/G6tryTIH8HirZ3prMVg==}
@@ -631,6 +631,9 @@ packages:
 
   '@octokit/openapi-types@29.0.1':
     resolution: {integrity: sha512-9qWOMFNxxLokERcms42rU0PTLqQmVs7g5E41TI4mCOxmpFayD1rfC7XxOL55cG9MBZLFlC31BrR37myMKardwg==}
+
+  '@octokit/openapi-types@30.0.0':
+    resolution: {integrity: sha512-VZOY0h/vR5bE5HBQbZihSshZBYDIaVKhnUqd+4mBpi/1QM/lMdpKf/NU2uX8PnHdRWtUW6LEzOXGJQw37J4KuA==}
 
   '@octokit/openapi-webhooks-types@12.1.0':
     resolution: {integrity: sha512-WiuzhOsiOvb7W3Pvmhf8d2C6qaLHXrWiLBP4nJ/4kydu+wpagV5Fkz9RfQwV2afYzv3PB+3xYgp4mAdNGjDprA==}
@@ -687,6 +690,9 @@ packages:
 
   '@octokit/types@18.0.0':
     resolution: {integrity: sha512-l6bAF43PNxkJp6g+W4PjoUSSkxHomXw2nOum5CTftJz1NlV3vu93NImgOYtLf6CbBUb5j+fiuzW0PPQ5JTSvZA==}
+
+  '@octokit/types@19.0.0':
+    resolution: {integrity: sha512-+9fOnQk2MJT1nfEbahh9jyFpfdixnRaVA4c0nN/B+SEFjlhOU/c15efaO52aPEW2PyF98GNTjEhHxBYEme4hmA==}
 
   '@octokit/webhooks-methods@6.0.0':
     resolution: {integrity: sha512-MFlzzoDJVw/GcbfzVC1RLR36QqkTLUf79vLVO3D+xn7r0QgxnFoLZgtrzxiQErAjFUOdH6fas2KeQJ1yr/qaXQ==}
@@ -3317,8 +3323,8 @@ packages:
     peerDependencies:
       vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
 
-  vite-plugin-lucide-preprocess@1.15.0:
-    resolution: {integrity: sha512-83VL7insWUy8YHj9u5rFS8vi3aZvPyOO6+vdLd78Q5KmT1yar61GiyjijSmjKhqSSuk3hW4F7E3dTdtTg2Z23w==}
+  vite-plugin-lucide-preprocess@2.0.0:
+    resolution: {integrity: sha512-1xYrapsbVAL59oe0i5/CWSaU35P4DgqN40EpRA2FvVN2GiK+nBNOEUfHsznAwjCMxzOtbQmQqG6Egiohwv/aHQ==}
     peerDependencies:
       rolldown: '>=0.1 || >=1.0.0-0'
       rollup: '>=1'
@@ -3839,7 +3845,7 @@ snapshots:
       '@octokit/types': 18.0.0
       universal-user-agent: 7.0.3
 
-  '@octokit/graphql-schema@15.26.1':
+  '@octokit/graphql-schema@16.0.0':
     dependencies:
       graphql: 16.15.0
       graphql-tag: 2.12.7(graphql@16.15.0)
@@ -3875,6 +3881,8 @@ snapshots:
   '@octokit/openapi-types@28.0.0': {}
 
   '@octokit/openapi-types@29.0.1': {}
+
+  '@octokit/openapi-types@30.0.0': {}
 
   '@octokit/openapi-webhooks-types@12.1.0': {}
 
@@ -3934,6 +3942,10 @@ snapshots:
   '@octokit/types@18.0.0':
     dependencies:
       '@octokit/openapi-types': 29.0.1
+
+  '@octokit/types@19.0.0':
+    dependencies:
+      '@octokit/openapi-types': 30.0.0
 
   '@octokit/webhooks-methods@6.0.0': {}
 
@@ -6666,7 +6678,7 @@ snapshots:
       uuid: 14.0.3
       vite: 8.3.8(@types/node@26.6.6)(@vitejs/devtools@0.8.3)(jiti@2.7.0)(yaml@2.9.1)
 
-  vite-plugin-lucide-preprocess@1.15.0(rolldown@1.3.2)(rollup@4.68.3)(vite@8.3.8):
+  vite-plugin-lucide-preprocess@2.0.0(rolldown@1.3.2)(rollup@4.68.3)(vite@8.3.8):
     dependencies:
       magic-string: 1.4.5
       vite: 8.3.8(@types/node@26.6.6)(@vitejs/devtools@0.8.3)(jiti@2.7.0)(yaml@2.9.1)
