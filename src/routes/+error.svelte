@@ -38,7 +38,7 @@
 	{#if error?.links}
 		<div class="mt-8 flex flex-wrap gap-4">
 			{#each error.links as { href, text }, i (`${text}|${href}`)}
-				{const isExternal = href.startsWith("https://")}
+				{let isExternal = $derived(href.startsWith("https://"))}
 				<AnimatedButton
 					{href}
 					variant={i > 0 ? "outline" : undefined}

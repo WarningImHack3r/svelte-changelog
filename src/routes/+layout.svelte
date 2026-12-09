@@ -276,8 +276,10 @@
 					</Sheet.Header>
 					<ul class="flex flex-col gap-1 px-2">
 						{#each navbarItems as item (item.name)}
-							{const link = item.href}
-							{const disabled = page.url.pathname.startsWith(link === "/" ? "/package/" : link)}
+							{let link = $derived(item.href)}
+							{let disabled = $derived(
+								page.url.pathname.startsWith(link === "/" ? "/package/" : link)
+							)}
 							<li
 								class="inline-flex items-center gap-3 rounded-md px-2 has-disabled:bg-accent has-disabled:opacity-50"
 							>
