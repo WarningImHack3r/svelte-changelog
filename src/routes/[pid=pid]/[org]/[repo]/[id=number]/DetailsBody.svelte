@@ -85,15 +85,15 @@
 			{@render headingRenderer("h6", props)}
 		{/snippet}
 		{#snippet a(props)}
-			{const { href, children, ...rest } = props}
+			{let { href, children, ...rest } = $derived(props)}
 			<LinkRenderer attributes={props}>
 				{#snippet linkChildren(original)}
-					{const match = href?.match(
-						/^https:\/\/github.com\/(\S+)\/(\S+)\/(\S+)\/(\d+)(#[a-z]+[-_][a-z\d]+)?$/
+					{let match = $derived(
+						href?.match(/^https:\/\/github.com\/(\S+)\/(\S+)\/(\S+)\/(\d+)(#[a-z]+[-_][a-z\d]+)?$/)
 					)}
 					{#if href && match}
-						{const [, org = "", repo = "", pid = "issues", idStr = ""] = [...match]}
-						{const id = +idStr}
+						{let [, org = "", repo = "", pid = "issues", idStr = ""] = $derived([...match])}
+						{let id = $derived(+idStr)}
 						<HoverCard.Root openDelay={300}>
 							<HoverCard.Content class="flex w-fit items-center justify-center px-6">
 								<Button

@@ -14,7 +14,7 @@
 	import { shikiPlugin } from "./syntax-highlighting";
 
 	type Props = {
-		itemId: number;
+		itemId: number | bigint;
 		comments:
 			| JSONCompatible<ItemDetails["comments"]>
 			| JSONCompatible<DiscussionDetails["comments"]>

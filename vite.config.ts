@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => {
 				devtools: {}
 			}
 		},
-		devtools: process.env.ESLINT_RUN ? undefined : { apply: "serve" },
+		devtools: { apply: "serve" },
 		plugins: [
 			devtoolsJson(),
 			lucidePreprocess(),

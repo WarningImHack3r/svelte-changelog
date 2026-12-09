@@ -357,7 +357,7 @@ export class GitHubAPI {
 
 			const promise = (async () => {
 				const cachedValue = await self.#cache.get<Transformed>(cacheKey);
-				if (cachedValue) {
+				if (cachedValue !== null) {
 					ddebug(`Cache hit for ${cacheKey}`);
 					return cachedValue;
 				}
@@ -396,7 +396,7 @@ export class GitHubAPI {
 		const promise = (async () => {
 			let newValue: T | undefined;
 			const cachedValue = await this.#cache.get<T>(cacheKey);
-			if (cachedValue) {
+			if (cachedValue !== null) {
 				ddebug(`Cache hit for ${updateKey}`);
 				newValue = transform(cachedValue);
 			} else {
@@ -718,7 +718,12 @@ export class GitHubAPI {
 				linkedPRs.set(issueOrPr.number, this.#gqlToLinkedItem("pull", issueOrPr));
 			} else if ("source" in item) {
 				const referencedSubject = item.source;
-				if (!referencedSubject || !("number" in referencedSubject)) continue;
+				if (
+					referencedSubject === null ||
+					referencedSubject === undefined ||
+					!("number" in referencedSubject)
+				)
+					continue;
 				linkedPRs.set(referencedSubject.number, this.#gqlToLinkedItem("pull", referencedSubject));
 			}
 		}

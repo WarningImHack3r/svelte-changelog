@@ -31,14 +31,14 @@
 	let { info, class: className }: Props = $props();
 
 	let mobile = new MediaQuery("width < 768px");
-	let hasContent = $derived(
-		("milestone" in info && info.milestone) ||
+	let hasContent = $derived<boolean>(
+		("milestone" in info && info.milestone !== null) ||
 			"base" in info ||
-			("type" in info && info.type) ||
+			("type" in info && info.type !== null) ||
 			"category" in info ||
-			info.labels.length ||
+			!!info.labels.length ||
 			mobile.current ||
-			("assignees" in info && info.assignees?.length)
+			("assignees" in info && !!info.assignees?.length)
 	);
 </script>
 
@@ -79,8 +79,9 @@
 						<span class="text-sm text-muted-foreground">{info.milestone.description}</span>
 					{/if}
 					<div class="flex items-center gap-2">
-						{const progress = info.milestone.closed_issues}
-						{const total = info.milestone.open_issues + info.milestone.closed_issues}
+						{let progress = $derived(info.milestone.closed_issues)}
+						<!-- eslint-disable-next-line @typescript-eslint/restrict-plus-operands -->
+						{let total = $derived(info.milestone.open_issues + info.milestone.closed_issues)}
 						<Progress value={progress} max={Math.max(total, 1)} class="w-full min-w-20" />
 						{percentFormatter.format(total > 0 ? progress / total : 0)}
 					</div>
