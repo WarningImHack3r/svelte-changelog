@@ -84,7 +84,7 @@ type VNode = ReturnType<typeof html>;
  */
 function decodeVNode(node: VNode): VNode {
 	const children = node.props.children;
-	if (!children) return node;
+	if (children === undefined) return node;
 
 	const decodedChildren =
 		typeof children === "string"

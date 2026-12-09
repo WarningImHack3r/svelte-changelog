@@ -31,14 +31,14 @@
 	let { info, class: className }: Props = $props();
 
 	let mobile = new MediaQuery("width < 768px");
-	let hasContent = $derived(
-		("milestone" in info && info.milestone) ||
+	let hasContent = $derived<boolean>(
+		("milestone" in info && info.milestone !== null) ||
 			"base" in info ||
-			("type" in info && info.type) ||
+			("type" in info && info.type !== null) ||
 			"category" in info ||
-			info.labels.length ||
+			!!info.labels.length ||
 			mobile.current ||
-			("assignees" in info && info.assignees?.length)
+			("assignees" in info && !!info.assignees?.length)
 	);
 </script>
 

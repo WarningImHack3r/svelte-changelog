@@ -39,7 +39,9 @@
 {#if reactions}
 	{let reactionEntries = $derived(
 		Object.entries(reactions)
-			.filter(([k, v]) => !["url", "total_count"].includes(k) && !!v)
+			.filter(([k, v]) =>
+				!["url", "total_count"].includes(k) && typeof v === "number" ? v > 0 : v !== ""
+			)
 			.toSorted(([a], [b]) => sortedEmojis.indexOf(a) - sortedEmojis.indexOf(b)) as Entries<
 			Record<ReactionKey, number>
 		>

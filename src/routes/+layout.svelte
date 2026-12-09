@@ -76,7 +76,7 @@
 	 */
 	onNavigate(({ complete, shallow, type }) => {
 		if (shallow && type === "goto") return;
-		if (!document.startViewTransition) return;
+		if (document.startViewTransition === undefined) return;
 
 		return new Promise(resolve =>
 			document.startViewTransition(async () => {
@@ -90,7 +90,7 @@
 		);
 	});
 	function withViewTransition(callback: () => void, ...types: string[]) {
-		if (!document.startViewTransition) {
+		if (document.startViewTransition === undefined) {
 			callback();
 			return;
 		}
@@ -222,7 +222,7 @@
 		const closedNews = getClosedNewsIds();
 		const now = new Date();
 		newsToDisplay = news.find(
-			({ id, content, endDate }) => !closedNews.includes(id) && new Date(endDate) > now && content
+			({ id, content, endDate }) => !closedNews.includes(id) && new Date(endDate) > now && !!content
 		);
 	});
 </script>

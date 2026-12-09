@@ -38,6 +38,24 @@ export default defineConfig(
 					message: "Use the custom log functions from '#lib/logging.js' instead of console."
 				}
 			],
+			"@typescript-eslint/strict-boolean-expressions": [
+				"error",
+				/*
+				 * This rule is configured very lax to basically only catch
+				 * non-primitives used as booleans unexpectedly.
+				 * I didn't find another config that feels right without impacting DX.
+				 */
+				{
+					allowAny: true, // won't happen, but necessary
+					allowNullableBoolean: true, // better DX
+					allowNullableEnum: true, // better DX
+					allowNullableNumber: true, // better DX
+					allowNullableObject: true,
+					allowNullableString: true, // better DX
+					allowNumber: true,
+					allowString: true
+				}
+			],
 			// Tweaked rules (already included above, but configured here)
 			"svelte/no-unused-props": ["error", { allowUnusedNestedProperties: true }], // don't flag unused nested Svelte props
 			"@typescript-eslint/no-unused-vars": [
