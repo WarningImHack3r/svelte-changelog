@@ -72,7 +72,7 @@
 		"@octokit/graphql-schema": "^16.0.0",
 		"@octokit/types": "^19.0.0",
 		"@posthog/rollup-plugin": "^1.8.0",
-		"@stylistic/eslint-plugin": "^5.10.0",
+		"@stylistic/eslint-plugin": "^6.1.0",
 		"@sveltejs/load-config": "^0.2.3",
 		"@sveltejs/vite-devtools-svelte": "^0.11.1",
 		"@tailwindcss/vite": "^4.3.5",
