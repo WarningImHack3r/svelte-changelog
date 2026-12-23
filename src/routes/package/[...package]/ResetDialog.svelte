@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import { siteLang } from "#lib/properties.js";
+	import { siteLang } from "#lib/properties.ts";
 
 	const dateTimeFormatter = new Intl.DateTimeFormat(siteLang, {
 		dateStyle: "medium",
@@ -25,12 +25,12 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
 	import { page } from "$app/state";
-	import { Button, buttonVariants } from "#lib/components/ui/button/index.js";
-	import { Checkbox } from "#lib/components/ui/checkbox/index.js";
-	import * as Dialog from "#lib/components/ui/dialog/index.js";
-	import { Label } from "#lib/components/ui/label/index.js";
-	import type { GitHubRelease } from "#lib/server/github-api.js";
-	import { local } from "#lib/storage.js";
+	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
+	import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import { Label } from "#lib/components/ui/label/index.ts";
+	import type { GitHubRelease } from "#lib/server/github-api.ts";
+	import { local } from "#lib/storage.ts";
 
 	type Props = {
 		currentPackage: string;

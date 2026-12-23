@@ -1,7 +1,7 @@
 import { error, redirect } from "@sveltejs/kit";
 import { resolve } from "$app/paths";
-import { siteName } from "#lib/properties.js";
-import { publicRepos } from "#lib/repositories.js";
+import { siteName } from "#lib/properties.ts";
+import { publicRepos } from "#lib/repositories.ts";
 
 export function load({ params: { org, repo, tag } }) {
 	const repository = publicRepos.find(

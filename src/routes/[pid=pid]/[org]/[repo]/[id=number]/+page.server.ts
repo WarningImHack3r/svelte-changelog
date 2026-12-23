@@ -1,12 +1,12 @@
 import { error, redirect } from "@sveltejs/kit";
 import { dev } from "$app/env";
 import { resolve } from "$app/paths";
-import { siteName } from "#lib/properties.js";
-import { publicRepos, uniqueRepos } from "#lib/repositories.js";
-import { FULL_DETAILS_TTL, githubCache } from "#lib/server/github-api.js";
-import { discoverer } from "#lib/server/package-discoverer.js";
-import { pidFormatter } from "#lib/strings.js";
-import type { BranchCommit } from "#lib/types.js";
+import { siteName } from "#lib/properties.ts";
+import { publicRepos, uniqueRepos } from "#lib/repositories.ts";
+import { FULL_DETAILS_TTL, githubCache } from "#lib/server/github-api.ts";
+import { discoverer } from "#lib/server/package-discoverer.ts";
+import { pidFormatter } from "#lib/strings.ts";
+import type { BranchCommit } from "#lib/types.ts";
 
 const versionDigitsRegex = /\d\.\d/;
 

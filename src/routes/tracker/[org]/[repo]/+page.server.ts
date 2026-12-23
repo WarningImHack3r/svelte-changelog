@@ -1,8 +1,8 @@
 import { error } from "@sveltejs/kit";
 import { resolve } from "$app/paths";
-import { siteName } from "#lib/properties.js";
-import { uniqueRepos } from "#lib/repositories.js";
-import { FULL_DETAILS_TTL, githubCache } from "#lib/server/github-api.js";
+import { siteName } from "#lib/properties.ts";
+import { uniqueRepos } from "#lib/repositories.ts";
+import { FULL_DETAILS_TTL, githubCache } from "#lib/server/github-api.ts";
 
 // source: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword
 const closingKeywords = [

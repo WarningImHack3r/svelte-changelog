@@ -1,8 +1,8 @@
 import { error } from "@sveltejs/kit";
-import { siteName } from "#lib/properties.js";
-import { tagResponse } from "#lib/server/cache.js";
-import { discoverer } from "#lib/server/package-discoverer.js";
-import { ALL_SLUG } from "#lib/types.js";
+import { siteName } from "#lib/properties.ts";
+import { tagResponse } from "#lib/server/cache.ts";
+import { discoverer } from "#lib/server/package-discoverer.ts";
+import { ALL_SLUG } from "#lib/types.ts";
 import { getPackageReleases, getPackagesReleases } from "../releases";
 
 export async function load({ params: { package: slugPackage }, setHeaders, locals }) {

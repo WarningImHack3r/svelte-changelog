@@ -1,4 +1,4 @@
-import type { PID } from "#lib/types.js";
+import type { PID } from "#lib/types.ts";
 
 /**
  * Converts a given error to a readable version

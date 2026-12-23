@@ -1,7 +1,7 @@
 import { error } from "@sveltejs/kit";
 import { resolve } from "$app/paths";
-import { siteName } from "#lib/properties.js";
-import { pidFormatter } from "#lib/strings.js";
+import { siteName } from "#lib/properties.ts";
+import { pidFormatter } from "#lib/strings.ts";
 
 export function load({ params: { org, repo, pid } }) {
 	const element = pidFormatter.toHumanReadable(pid).toLowerCase();

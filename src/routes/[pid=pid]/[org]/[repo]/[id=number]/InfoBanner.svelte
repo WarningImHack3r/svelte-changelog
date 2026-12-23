@@ -1,6 +1,6 @@
 <script lang="ts" module>
-	import { siteLang } from "#lib/properties.js";
-	import type { GitHubAPI } from "#lib/server/github-api.js";
+	import { siteLang } from "#lib/properties.ts";
+	import type { GitHubAPI } from "#lib/server/github-api.ts";
 
 	const percentFormatter = new Intl.NumberFormat(siteLang, {
 		style: "percent",
@@ -17,9 +17,9 @@
 	import { MediaQuery } from "svelte/reactivity";
 	import { ArrowUpRight, Milestone, UserRoundArrowLeft } from "@lucide/svelte";
 	import remarkGemoji from "remark-gemoji";
-	import { Badge } from "#lib/components/ui/badge/index.js";
-	import { Button } from "#lib/components/ui/button/index.js";
-	import { Progress } from "#lib/components/ui/progress/index.js";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Progress } from "#lib/components/ui/progress/index.ts";
 	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
 	import { dateTimeFormatter } from "./formatters";
 

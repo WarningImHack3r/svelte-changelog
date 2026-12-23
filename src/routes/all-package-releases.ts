@@ -1,6 +1,6 @@
 import type { PostHog } from "posthog-node";
-import { dwarn } from "#lib/logging.js";
-import { discoverer } from "#lib/server/package-discoverer.js";
+import { dwarn } from "#lib/logging.ts";
+import { discoverer } from "#lib/server/package-discoverer.ts";
 import { getPackageReleases } from "./package/releases";
 
 /**

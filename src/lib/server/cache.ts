@@ -1,5 +1,5 @@
 import { CLOUDFLARE_API_TOKEN, CLOUDFLARE_ZONE_ID } from "$app/env/private";
-import { derror, dwarn } from "#lib/logging.js";
+import { derror, dwarn } from "#lib/logging.ts";
 
 /**
  * Runs a promise in the background without blocking the response.

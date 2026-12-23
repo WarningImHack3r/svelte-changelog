@@ -4,8 +4,8 @@ import { resourceFromAttributes } from "@opentelemetry/resources";
 import { BatchLogRecordProcessor } from "@opentelemetry/sdk-logs";
 import { NodeSDK } from "@opentelemetry/sdk-node";
 import { PostHogContextSpanProcessor } from "posthog-node/otel";
-import { siteRepoName } from "#lib/properties.js";
-import { client } from "#lib/server/posthog.js";
+import { siteRepoName } from "#lib/properties.ts";
+import { client } from "#lib/server/posthog.ts";
 
 const sdk = new NodeSDK({
 	resource: resourceFromAttributes({

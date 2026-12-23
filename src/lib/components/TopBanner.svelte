@@ -2,7 +2,7 @@
 	import type { Snippet } from "svelte";
 	import type { ClassValue } from "svelte/elements";
 	import type { LucideIcon } from "@lucide/svelte";
-	import * as Alert from "#lib/components/ui/alert/index.js";
+	import * as Alert from "#lib/components/ui/alert/index.ts";
 	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
 
 	type Props = {

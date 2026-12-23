@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from "$app/paths";
 	import { page } from "$app/state";
-	import { authorFullName, authorVCSProfile, siteLang, siteRepo } from "#lib/properties.js";
+	import { authorFullName, authorVCSProfile, siteLang, siteRepo } from "#lib/properties.ts";
 </script>
 
 <h5 class="-mt-8 text-muted-foreground">

@@ -1,4 +1,4 @@
-import { discoverer } from "#lib/server/package-discoverer.js";
+import { discoverer } from "#lib/server/package-discoverer.ts";
 import { getAllPackagesReleases } from "../all-package-releases";
 
 /**

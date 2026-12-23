@@ -1,5 +1,5 @@
-import { uniq } from "#lib/array.js";
-import { discoverer } from "#lib/server/package-discoverer.js";
+import { uniq } from "#lib/array.ts";
+import { discoverer } from "#lib/server/package-discoverer.ts";
 
 export async function load() {
 	const categorizedPackages = await discoverer.getOrDiscoverCategorized();

@@ -1,10 +1,10 @@
 import type { PostHog } from "posthog-node";
 import { compareReversed, isGreaterThan, isValid } from "verkit";
-import { ddebug, dlog, dwarn } from "#lib/logging.js";
-import type { Repository } from "#lib/repositories.js";
-import { type GitHubRelease, githubCache } from "#lib/server/github-api.js";
-import type { discoverer } from "#lib/server/package-discoverer.js";
-import type { Prettify } from "#lib/types.js";
+import { ddebug, dlog, dwarn } from "#lib/logging.ts";
+import type { Repository } from "#lib/repositories.ts";
+import { type GitHubRelease, githubCache } from "#lib/server/github-api.ts";
+import type { discoverer } from "#lib/server/package-discoverer.ts";
+import type { Prettify } from "#lib/types.ts";
 
 /**
  * Get all the releases for a single package.

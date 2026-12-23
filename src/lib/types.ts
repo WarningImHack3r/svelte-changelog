@@ -1,5 +1,5 @@
 import type { Octokit } from "octokit";
-import type { GitHubRelease } from "#lib/server/github-api.js";
+import type { GitHubRelease } from "#lib/server/github-api.ts";
 
 // ===== UTILITIES (my lil type-fest)
 

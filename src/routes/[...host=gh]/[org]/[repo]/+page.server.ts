@@ -1,6 +1,6 @@
 import { error } from "@sveltejs/kit";
 import { resolve } from "$app/paths";
-import { siteName } from "#lib/properties.js";
+import { siteName } from "#lib/properties.ts";
 
 export function load({ params }) {
 	error(400, "Unable to visit a repository", {

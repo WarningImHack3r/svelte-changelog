@@ -19,9 +19,9 @@
 	import rehypeSanitize from "rehype-sanitize";
 	import Markdown, { type Plugin } from "svelte-exmarkdown";
 	import { gfmPlugin } from "svelte-exmarkdown/gfm";
-	import { siteRepo } from "#lib/properties.js";
-	import { stringifyError } from "#lib/strings.js";
-	import { cn } from "#lib/utils.js";
+	import { siteRepo } from "#lib/properties.ts";
+	import { stringifyError } from "#lib/strings.ts";
+	import { cn } from "#lib/utils.ts";
 	import AnimatedButton from "./AnimatedButton.svelte";
 
 	type MdSnippets = Omit<ComponentProps<typeof Markdown>, "md" | "plugins">;

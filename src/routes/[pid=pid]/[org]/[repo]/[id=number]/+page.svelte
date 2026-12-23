@@ -7,12 +7,12 @@
 	import { resolve } from "$app/paths";
 	import { navigating, page } from "$app/state";
 	import { ArrowUpRight, ChevronLeft, CircleAlert, Lock, Tag } from "@lucide/svelte";
-	import { pidFormatter } from "#lib/strings.js";
-	import type { PID } from "#lib/types.js";
-	import * as Alert from "#lib/components/ui/alert/index.js";
-	import * as Avatar from "#lib/components/ui/avatar/index.js";
-	import { Button } from "#lib/components/ui/button/index.js";
-	import * as Tooltip from "#lib/components/ui/tooltip/index.js";
+	import { pidFormatter } from "#lib/strings.ts";
+	import type { PID } from "#lib/types.ts";
+	import * as Alert from "#lib/components/ui/alert/index.ts";
+	import * as Avatar from "#lib/components/ui/avatar/index.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
 	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
 	import GHBadge from "#lib/components/GHBadge.svelte";
 	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";

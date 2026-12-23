@@ -6,8 +6,8 @@
 		getOrCreateWorkerPoolSingleton
 	} from "@pierre/diffs/worker";
 	import posthog from "posthog-js";
-	import type { PullRequestDetails } from "#lib/server/github-api.js";
-	import type { JSONCompatible } from "#lib/types.js";
+	import type { PullRequestDetails } from "#lib/server/github-api.ts";
+	import type { JSONCompatible } from "#lib/types.ts";
 	import { workerFactory } from "./workers";
 
 	function getWorker(options: WorkerInitializationRenderOptions) {

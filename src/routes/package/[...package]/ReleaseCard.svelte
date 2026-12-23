@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { VERSION } from "svelte/compiler";
 	import { VERSION as KIT_VERSION } from "@sveltejs/kit";
-	import { siteLang } from "#lib/properties.js";
+	import { siteLang } from "#lib/properties.ts";
 
 	const fullDateFormatter = new Intl.DateTimeFormat(siteLang, {
 		dateStyle: "full",
@@ -41,10 +41,10 @@
 	import remarkGemoji from "remark-gemoji";
 	import remarkGitHub from "remark-github";
 	import { tryParse } from "verkit";
-	import type { GitHubRelease } from "#lib/server/github-api.js";
-	import * as Accordion from "#lib/components/ui/accordion/index.js";
-	import { Badge } from "#lib/components/ui/badge/index.js";
-	import * as Tooltip from "#lib/components/ui/tooltip/index.js";
+	import type { GitHubRelease } from "#lib/server/github-api.ts";
+	import * as Accordion from "#lib/components/ui/accordion/index.ts";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
 	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
 	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
 	import Reactions from "#lib/components/Reactions.svelte";

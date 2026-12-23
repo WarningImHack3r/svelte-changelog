@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { ClassValue } from "svelte/elements";
 	import { toast } from "svelte-sonner";
-	import type { GitHubRelease } from "#lib/server/github-api.js";
-	import type { Entries, JSONCompatible } from "#lib/types.js";
-	import { Badge } from "#lib/components/ui/badge/index.js";
+	import type { GitHubRelease } from "#lib/server/github-api.ts";
+	import type { Entries, JSONCompatible } from "#lib/types.ts";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
 	import ReactionToast from "#lib/components/ReactionToast.svelte";
 
 	type Props = {

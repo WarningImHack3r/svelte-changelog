@@ -2,10 +2,10 @@
 	import { MessagesSquare } from "@lucide/svelte";
 	import remarkGemoji from "remark-gemoji";
 	import remarkGitHub from "remark-github";
-	import type { DiscussionDetails, ItemDetails } from "#lib/server/github-api.js";
-	import type { JSONCompatible } from "#lib/types.js";
-	import * as Avatar from "#lib/components/ui/avatar/index.js";
-	import { Separator } from "#lib/components/ui/separator/index.js";
+	import type { DiscussionDetails, ItemDetails } from "#lib/server/github-api.ts";
+	import type { JSONCompatible } from "#lib/types.ts";
+	import * as Avatar from "#lib/components/ui/avatar/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
 	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
 	import Reactions from "#lib/components/Reactions.svelte";
 	import LinkRenderer from "#lib/components/renderers/LinkRenderer.svelte";

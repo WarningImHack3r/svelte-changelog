@@ -1,5 +1,5 @@
 import { definePageMetaTags } from "svelte-meta-tags";
-import { siteName } from "#lib/properties.js";
+import { siteName } from "#lib/properties.ts";
 
 export function load({ url }) {
 	return definePageMetaTags({

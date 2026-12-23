@@ -1,5 +1,5 @@
 import { definePageMetaTags } from "svelte-meta-tags";
-import { pidFormatter } from "#lib/strings.js";
+import { pidFormatter } from "#lib/strings.ts";
 
 export function load({ data, url }) {
 	const element = pidFormatter.toHumanReadable(data.itemMetadata.type);

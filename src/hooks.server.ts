@@ -1,8 +1,8 @@
 import { context, isSpanContextValid, trace } from "@opentelemetry/api";
 import { enrichCurrentSpan } from "posthog-node/otel";
-import { dfatal } from "#lib/logging.js";
-import { client } from "#lib/server/posthog.js";
-import { stringifyError } from "#lib/strings.js";
+import { dfatal } from "#lib/logging.ts";
+import { client } from "#lib/server/posthog.ts";
+import { stringifyError } from "#lib/strings.ts";
 
 export async function handleError({ kind, error, event }) {
 	if (kind === "app" || kind === "framework") return;
