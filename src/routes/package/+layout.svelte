@@ -2,14 +2,15 @@
 	import { onNavigate } from "$app/navigation";
 	import { page } from "$app/state";
 	import { Menu } from "@lucide/svelte";
-	import * as Sheet from "$lib/components/ui/sheet";
-	import AnimatedButton from "$lib/components/AnimatedButton.svelte";
-	import SidePanel from "./SidePanel.svelte";
+	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
+	import * as Sheet from "#lib/components/ui/sheet/index.ts";
 	import { initPackageSettings } from "./settings.svelte";
+	import SidePanel from "./SidePanel.svelte";
 
 	let { data, children } = $props();
 
-	onNavigate(({ from, to, type }) => {
+	onNavigate(({ from, to, type, shallow }) => {
+		if (shallow && type === "goto") return;
 		if (from?.route.id !== to?.route.id || type === "form") return;
 		open = false;
 	});

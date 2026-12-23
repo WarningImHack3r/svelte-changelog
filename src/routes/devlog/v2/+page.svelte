@@ -1,41 +1,38 @@
 <script lang="ts">
 	import { resolve } from "$app/paths";
 	import { page } from "$app/state";
-	import { authorFullName, authorVCSProfile, siteLang, siteRepo } from "$lib/properties";
+	import { authorFullName, authorVCSProfile, siteLang, siteRepo } from "#lib/properties.ts";
 </script>
 
 <h5 class="-mt-8 text-muted-foreground">
 	{new Intl.DateTimeFormat(siteLang, {
 		dateStyle: "long"
-	}).format(new Date("2025-04-11"))} • {authorFullName}
+	}).format(new Date("2025-04-11"))}
+	• {authorFullName}
 </h5>
 
 <p>
 	<strong>Svelte Changelog v2 is here!</strong>
-	With a new, faster backend, a new domain and a design refresh, here's a quick tour of what's changed
-	in this new iteration.
+	With a new, faster backend, a new domain and a design refresh, here's a quick tour of what's
+	changed in this new iteration.
 </p>
 
 <h2>The road to today</h2>
 
 <p>
-	More than a year ago now, I started this project after watching <a
-		href="https://www.youtube.com/@SvelteSociety/streams"
-		rel="external"
-	>
-		This Week in Svelte
-	</a>, because I saw a need in the "old way" of browsing the releases: directly and manually
-	through GitHub. This site was born in an afternoon.<br />Since then, it has become
+	More than a year ago now, I started this project after watching
+	<a href="https://www.youtube.com/@SvelteSociety/streams" rel="external">This Week in Svelte</a>,
+	because I saw a need in the "old way" of browsing the releases: directly and manually through
+	GitHub. This site was born in an afternoon.<br />Since then, it has become
 	<a href="{authorVCSProfile}?tab=repositories&type=source&sort=stargazers" rel="external">
 		my most starred GitHub repository
-	</a>, and has been featured <strong>every week</strong> in TWIS. I can't be more grateful for all this.
+	</a>, and has been featured <strong>every week</strong> in TWIS. I can't be more grateful for all
+	this.
 </p>
 
 <p>
-	Since then, it's got a few evolutions like <a
-		href="https://twitter.com/PaoloRicciuti/status/1814402700794310677"
-		rel="external"
-	>
+	Since then, it's got a few evolutions like
+	<a href="https://twitter.com/PaoloRicciuti/status/1814402700794310677" rel="external">
 		the details page
 	</a>, a
 	<a href="https://twitter.com/probably_coding/status/1814394782481035526" rel="external">
@@ -48,15 +45,13 @@
 
 <p>
 	But as new features and notable migrations were introduced, I started realizing the mess of a
-	codebase it was starting to become. <a href="https://ricciuti.me" rel="external">Paolo</a> (TWIS host)
-	himself also said the old "Others" tab was unreadable (and I thank him for his feedback!).
+	codebase it was starting to become. <a href="https://ricciuti.me" rel="external">Paolo</a> (TWIS
+	host) himself also said the old "Others" tab was unreadable (and I thank him for his feedback!).
 </p>
 
 <p>
-	All of this indicated it was <a
-		href="https://bsky.app/profile/antleth.fr/post/3lco2v2awqk2i"
-		rel="external"
-	>
+	All of this indicated it was
+	<a href="https://bsky.app/profile/antleth.fr/post/3lco2v2awqk2i" rel="external">
 		time for a change
 	</a>. So, with a bit of prototyping and help from
 	<a href="https://www.thomasglopes.com" rel="external">Thomas</a> (<a
@@ -91,14 +86,13 @@
 </p>
 
 <p>
-	The UI also got a design refresh, vibing more with <a href="https://svelte.dev" rel="external">
-		the new Svelte site
-	</a>. Alongside new fonts and updated colors, the site now uses modernized components, still based
-	on
+	The UI also got a design refresh, vibing more with
+	<a href="https://svelte.dev" rel="external">the new Svelte site</a>. Alongside new fonts and
+	updated colors, the site now uses modernized components, still based on
 	<a href="https://shadcn-svelte.com" rel="external">shadcn/ui</a>.
 	<br />
-	The routing has also been revamped, now featuring <strong>a page per package</strong> as well as a sidebar
-	for a better packages overview and an eased navigation.
+	The routing has also been revamped, now featuring <strong>a page per package</strong> as well as a
+	sidebar for a better packages overview and an eased navigation.
 </p>
 
 <p>All that now lives under a brand new domain, <a href={resolve("/")}>{page.url.host}</a>.</p>
@@ -123,14 +117,14 @@
 		page (cc <a href="{siteRepo}/issues/45" rel="external">Thomas</a>!)
 	</li>
 	<li>
-		<strong>Infinite loading</strong> to be able to load as many releases as desired, leveraging the new
-		data fetching layer
+		<strong>Infinite loading</strong> to be able to load as many releases as desired, leveraging the
+		new data fetching layer
 	</li>
 	<li><strong>A dashboard</strong>, using graphs to show stats about releases and more</li>
 	<li><strong>Even more frequent updates</strong> thanks to a revised notification system</li>
 	<li>
-		and even more! Check the <a href="{siteRepo}/issues" rel="external">open issues</a> for sneak peeks
-		;)
+		and even more! Check the <a href="{siteRepo}/issues" rel="external">open issues</a> for sneak
+		peeks ;)
 	</li>
 </ul>
 
@@ -145,11 +139,10 @@
 
 <p>
 	Many thanks to <strong>Paolo</strong> for your key role in TWIS and the community,
-	<strong>Thomas</strong> for your help and kindness, the whole <strong>Svelte Community</strong>
-	for being so great, the <strong>Svelte team</strong> for bringing us such amazing pieces of
-	software, and <strong>thank you to everyone supporting me</strong> and enjoying this site and my projects!
+	<strong>Thomas</strong> for your help and kindness, the whole
+	<strong>Svelte Community</strong> for being so great, the <strong>Svelte team</strong> for
+	bringing us such amazing pieces of software, and
+	<strong>thank you to everyone supporting me</strong> and enjoying this site and my projects!
 </p>
 
-<div class="mt-12 text-muted-foreground">
-	~ {authorFullName.split(" ", 1)[0] ?? authorFullName}
-</div>
+<div class="mt-12 text-muted-foreground">~ {authorFullName.split(" ", 1)[0] ?? authorFullName}</div>

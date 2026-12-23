@@ -2,14 +2,15 @@
 	import { onNavigate } from "$app/navigation";
 	import { resolve } from "$app/paths";
 	import { Menu } from "@lucide/svelte";
-	import { uniqueRepos } from "$lib/repositories";
-	import * as Sheet from "$lib/components/ui/sheet";
-	import AnimatedButton from "$lib/components/AnimatedButton.svelte";
+	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
+	import * as Sheet from "#lib/components/ui/sheet/index.ts";
+	import { uniqueRepos } from "#lib/repositories.ts";
 	import RepoSidePanel from "./RepoSidePanel.svelte";
 
 	let { params, children } = $props();
 
-	onNavigate(({ from, to, type }) => {
+	onNavigate(({ from, to, type, shallow }) => {
+		if (shallow && type === "goto") return;
 		if (from?.route.id !== to?.route.id || type === "form") return;
 		open = false;
 	});
@@ -20,12 +21,12 @@
 {#snippet repoList()}
 	<ul class="space-y-1">
 		{#each uniqueRepos as repo (repo)}
-			{const active = repo.owner === params.org && repo.name === params.repo}
+			{let active = $derived(repo.owner === params.org && repo.name === params.repo)}
 			<li>
 				{#if active}
-					<span class="font-bold underline underline-offset-2">{repo.owner}/<wbr />{repo.name}</span
-					>
-					<!-- ↖ sorry for that hideous formatting, can't help it, prettier got me -->
+					<span class="font-bold underline underline-offset-2">
+						{repo.owner}/<wbr />{repo.name}
+					</span>
 				{:else}
 					<a
 						href={resolve("/tracker/[org]/[repo]", {

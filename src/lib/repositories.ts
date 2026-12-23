@@ -1,5 +1,5 @@
-import { uniq } from "$lib/array";
-import type { Category, Entries, Prettify, RepoEntry, RepoInfo, WithRequired } from "$lib/types";
+import { uniq } from "#lib/array.ts";
+import type { Category, Entries, Prettify, RepoEntry, RepoInfo, WithRequired } from "#lib/types.ts";
 
 const vPrefixRegex = /^v/;
 const containsAtRegex = /@\d/;
@@ -79,6 +79,13 @@ const repos: Record<Category, RepoEntry> = {
 				}
 			},
 			{
+				repoName: "vite-devtools-svelte",
+				metadataFromTag(tag) {
+					const [, version] = splitByLastAt(tag);
+					return [`@sveltejs/${this.repoName}`, version];
+				}
+			},
+			{
 				repoName: "svelte-devtools",
 				metadataFromTag(tag) {
 					return [this.repoName, tag.replace(vPrefixRegex, "")];
@@ -117,7 +124,9 @@ const repos: Record<Category, RepoEntry> = {
 			{
 				repoName: "ai-tools",
 				dataFilter: ({ tag_name }) =>
-					!tag_name.includes("-code-writer-") && !tag_name.includes("-core-bestpractices-"),
+					!tag_name.includes("-code-writer-") &&
+					!tag_name.includes("-core-bestpractices-") &&
+					!tag_name.includes("-mcp-"),
 				metadataFromTag: splitByLastAt
 			}
 		]

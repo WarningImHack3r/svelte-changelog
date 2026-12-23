@@ -5,14 +5,14 @@
 	import rehypeSlug from "rehype-slug";
 	import remarkGemoji from "remark-gemoji";
 	import remarkGitHub from "remark-github";
-	import { siteName } from "$lib/properties";
-	import type { GitHubRelease } from "$lib/server/github-api";
-	import type { ConditionalKeys, JSONCompatible, RemoveIndexSignature } from "$lib/types";
-	import { Button } from "$lib/components/ui/button";
-	import * as HoverCard from "$lib/components/ui/hover-card";
-	import MarkdownRenderer from "$lib/components/MarkdownRenderer.svelte";
-	import Reactions from "$lib/components/Reactions.svelte";
-	import LinkRenderer from "$lib/components/renderers/LinkRenderer.svelte";
+	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
+	import Reactions from "#lib/components/Reactions.svelte";
+	import LinkRenderer from "#lib/components/renderers/LinkRenderer.svelte";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as HoverCard from "#lib/components/ui/hover-card/index.ts";
+	import { siteName } from "#lib/properties.ts";
+	import type { GitHubRelease } from "#lib/server/github-api.ts";
+	import type { ConditionalKeys, JSONCompatible, RemoveIndexSignature } from "#lib/types.ts";
 	import { shikiPlugin } from "./syntax-highlighting";
 
 	type Props = {
@@ -85,14 +85,15 @@
 			{@render headingRenderer("h6", props)}
 		{/snippet}
 		{#snippet a(props)}
-			{const { href, children, ...rest } = props}
+			{let { href, children, ...rest } = $derived(props)}
 			<LinkRenderer attributes={props}>
 				{#snippet linkChildren(original)}
-					{const match = href?.match(
-						/^https:\/\/github.com\/(\S+)\/(\S+)\/(\S+)\/(\d+)(#[a-z]+[-_][a-z\d]+)?$/
+					{let match = $derived(
+						href?.match(/^https:\/\/github.com\/(\S+)\/(\S+)\/(\S+)\/(\d+)(#[a-z]+[-_][a-z\d]+)?$/)
 					)}
 					{#if href && match}
-						{const [, org = "", repo = "", pid = "issues", id = ""] = [...match]}
+						{let [, org = "", repo = "", pid = "issues", idStr = ""] = $derived([...match])}
+						{let id = $derived(+idStr)}
 						<HoverCard.Root openDelay={300}>
 							<HoverCard.Content class="flex w-fit items-center justify-center px-6">
 								<Button

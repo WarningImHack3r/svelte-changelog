@@ -15,7 +15,7 @@ import { type LanguageRegistration, type ShikiTransformer, isPlainLang } from "s
 import { createHighlighterCoreSync } from "shiki";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import type { Plugin } from "svelte-exmarkdown";
-import { ddebug } from "$lib/logging";
+import { ddebug } from "#lib/logging.ts";
 
 /**
  * Preload the languages by returning regular expressions from language
@@ -32,7 +32,7 @@ export function loadLanguages(
 		Object.entries(languages).map(([language, registrations]) => {
 			const regexps: string[] = [];
 			for (const registration of registrations) {
-				const patterns = registration.patterns;
+				const patterns = [...registration.patterns];
 				const visitedIncludes = new Set<string>();
 				for (const pattern of patterns) {
 					// Pattern with #include
@@ -41,17 +41,17 @@ export function loadLanguages(
 						visitedIncludes.add(pattern.include);
 						const repoValue = registration.repository[pattern.include.slice(1)];
 						if (repoValue) {
-							if (repoValue.match) regexps.push(repoValue.match.toString());
-							if (repoValue.begin) regexps.push(repoValue.begin.toString());
-							if (repoValue.end) regexps.push(repoValue.end.toString());
-							if (repoValue.patterns) patterns.push(...repoValue.patterns);
+							if (repoValue.match !== undefined) regexps.push(repoValue.match.toString());
+							if (repoValue.begin !== undefined) regexps.push(repoValue.begin.toString());
+							if (repoValue.end !== undefined) regexps.push(repoValue.end.toString());
+							if (repoValue.patterns !== undefined) patterns.push(...repoValue.patterns);
 						}
 						continue;
 					}
 					// Custom pattern
-					if (pattern.match) regexps.push(pattern.match.toString());
-					if (pattern.begin) regexps.push(pattern.begin.toString());
-					if (pattern.end) regexps.push(pattern.end.toString());
+					if (pattern.match !== undefined) regexps.push(pattern.match.toString());
+					if (pattern.begin !== undefined) regexps.push(pattern.begin.toString());
+					if (pattern.end !== undefined) regexps.push(pattern.end.toString());
 				}
 			}
 			return [language, regexps];

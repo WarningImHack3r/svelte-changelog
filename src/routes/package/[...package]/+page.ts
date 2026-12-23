@@ -1,4 +1,5 @@
 import { definePageMetaTags } from "svelte-meta-tags";
+import type { PageLoad } from "./$types";
 
 const durationRegex = /(\d+)([A-Za-z])/g;
 const unitToSeconds: Record<string, number> = {
@@ -28,7 +29,7 @@ function parseQueryParamDuration(param: string): Date | undefined {
 	return new Date(targetDate);
 }
 
-export function load({ data, url }) {
+export const load: PageLoad = ({ data, url }) => {
 	return {
 		...data,
 		resetDate: parseQueryParamDuration(url.searchParams.get("reset") ?? ""),
@@ -61,4 +62,4 @@ export function load({ data, url }) {
 			}
 		})
 	};
-}
+};

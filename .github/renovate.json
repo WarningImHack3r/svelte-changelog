@@ -4,9 +4,6 @@
 	"labels": ["dependencies"],
 	"rangeStrategy": "bump",
 	"postUpdateOptions": ["pnpmDedupe"],
-	"constraints": {
-		"node": ">=26"
-	},
 	"ignoreDeps": ["node"],
 	"minimumReleaseAge": "1 day",
 	"packageRules": [
@@ -14,6 +11,14 @@
 			"matchManagers": ["github-actions", "npm"],
 			"groupName": "{{manager}}",
 			"addLabels": ["{{manager}}"]
+		},
+		{
+			"matchPackageNames": ["pnpm"],
+			"allowedVersions": "<12"
+		},
+		{
+			"matchPackageNames": ["typescript"],
+			"allowedVersions": "<7 || >= 7.1"
 		}
 	]
 }

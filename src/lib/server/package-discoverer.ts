@@ -1,8 +1,8 @@
 import { dirname } from "node:path";
-import { uniq } from "$lib/array";
-import { dlog } from "$lib/logging";
-import { type Repository, publicRepos } from "$lib/repositories";
-import type { Prettify } from "$lib/types";
+import { uniq } from "#lib/array.ts";
+import { dlog } from "#lib/logging.ts";
+import { type Repository, publicRepos } from "#lib/repositories.ts";
+import type { Prettify } from "#lib/types.ts";
 import { GitHubAPI, githubCache } from "./github-api";
 
 export type Package = {

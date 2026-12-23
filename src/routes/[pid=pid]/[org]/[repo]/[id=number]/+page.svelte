@@ -3,27 +3,27 @@
 	import { MediaQuery } from "svelte/reactivity";
 	import { scrollY } from "svelte/reactivity/window";
 	import { browser } from "$app/env";
-	import { replaceState } from "$app/navigation";
+	import { goto } from "$app/navigation";
 	import { resolve } from "$app/paths";
 	import { navigating, page } from "$app/state";
 	import { ArrowUpRight, ChevronLeft, CircleAlert, Lock, Tag } from "@lucide/svelte";
-	import { pidFormatter } from "$lib/strings";
-	import type { PID } from "$lib/types";
-	import * as Alert from "$lib/components/ui/alert";
-	import * as Avatar from "$lib/components/ui/avatar";
-	import { Button } from "$lib/components/ui/button";
-	import * as Tooltip from "$lib/components/ui/tooltip";
-	import AnimatedButton from "$lib/components/AnimatedButton.svelte";
-	import GHBadge from "$lib/components/GHBadge.svelte";
-	import MarkdownRenderer from "$lib/components/MarkdownRenderer.svelte";
-	import TopBanner from "$lib/components/TopBanner.svelte";
+	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
+	import GHBadge from "#lib/components/GHBadge.svelte";
+	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
+	import TopBanner from "#lib/components/TopBanner.svelte";
+	import * as Alert from "#lib/components/ui/alert/index.ts";
+	import * as Avatar from "#lib/components/ui/avatar/index.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
+	import { pidFormatter } from "#lib/strings.ts";
+	import type { PID } from "#lib/types.ts";
 	import CollapsibleComments from "./CollapsibleComments.svelte";
 	import CollapsibleCommits from "./CollapsibleCommits.svelte";
 	import CollapsibleFiles from "./CollapsibleFiles.svelte";
 	import DetailsBody from "./DetailsBody.svelte";
+	import { dateTimeFormatter, externalEntityLink } from "./formatters";
 	import InfoBanner, { badgeText } from "./InfoBanner.svelte";
 	import LinkedEntitiesList from "./LinkedEntitiesList.svelte";
-	import { dateTimeFormatter, externalEntityLink } from "./formatters";
 
 	let { data } = $props();
 
@@ -43,15 +43,29 @@
 	// Hash management
 	let wantsReducedMotion = new MediaQuery("prefers-reduced-motion: reduce");
 	$effect(() => {
-		if (!page.url.hash || navigating.to || untrack(() => scrollY.current ?? 0) > 0) return;
+		// Re-run when either the page URL or the shallow URL change.
+		// eslint-disable-next-line @typescript-eslint/no-unused-expressions
+		[page.url, page.shallow];
 
-		const element = document.getElementById(page.url.hash.slice(1));
+		if (navigating.to || untrack(() => scrollY.current ?? 0) > 0) return;
+
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity
+		const url = new URL(location.href);
+		if (!url.hash) return;
+
+		const element = document.getElementById(url.hash.slice(1));
 		if (!element) {
-			// remove unwanted hashes, like those from GitHub if coming from redirection
-			replaceState("", {});
+			url.hash = "";
+			void goto(resolve(url.href.replace(new RegExp(`^${url.origin}`), "")), {
+				shallow: true,
+				replace: true
+			});
 			return;
 		}
-		element.scrollIntoView({ behavior: wantsReducedMotion.current ? undefined : "smooth" });
+
+		element.scrollIntoView({
+			behavior: untrack(() => wantsReducedMotion.current) ? undefined : "smooth"
+		});
 	});
 
 	/**
@@ -139,17 +153,19 @@
 				>
 					<GHBadge
 						type={metadata.type}
-						status={info.state === "closed"
-							? "merged" in info
-								? info.merged
-									? "merged"
-									: "closed"
-								: "state_reason" in info && info.state_reason === "completed"
-									? "solved"
-									: "closed"
-							: "draft" in info && info.draft
-								? "draft"
-								: "open"}
+						status={
+							info.state === "closed"
+								? "merged" in info
+									? info.merged
+										? "merged"
+										: "closed"
+									: "state_reason" in info && info.state_reason === "completed"
+										? "solved"
+										: "closed"
+								: "draft" in info && info.draft
+									? "draft"
+									: "open"
+						}
 					/>
 				</Tooltip.Trigger>
 				<Tooltip.Content
@@ -238,9 +254,9 @@
 			<CollapsibleComments
 				itemId={info.id}
 				{comments}
-				chosenCommentUrl={"answer_html_url" in info
-					? (info.answer_html_url ?? undefined)
-					: undefined}
+				chosenCommentUrl={
+					"answer_html_url" in info ? (info.answer_html_url ?? undefined) : undefined
+				}
 				currentRepo={{
 					owner: metadata.org,
 					name: metadata.repo
@@ -267,7 +283,7 @@
 					pid: metadata.type,
 					org: metadata.org,
 					repo: metadata.repo,
-					id: `${info.number}`
+					id: info.number
 				})}
 				{files}
 			/>
@@ -293,7 +309,7 @@
 							pid: getLinkedEntityPID(metadata.type),
 							org: entity.repository.owner,
 							repo: entity.repository.name,
-							id: `${entity.number}`
+							id: entity.number
 						})}
 						variant="secondary"
 					>

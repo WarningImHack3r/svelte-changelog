@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import { siteLang } from "$lib/properties";
+	import { siteLang } from "#lib/properties.ts";
 
 	const dateTimeFormatter = new Intl.DateTimeFormat(siteLang, {
 		dateStyle: "medium",
@@ -23,14 +23,14 @@
 </script>
 
 <script lang="ts">
-	import { pushState } from "$app/navigation";
+	import { goto } from "$app/navigation";
 	import { page } from "$app/state";
-	import type { GitHubRelease } from "$lib/server/github-api";
-	import { Button, buttonVariants } from "$lib/components/ui/button";
-	import { Checkbox } from "$lib/components/ui/checkbox";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import { Label } from "$lib/components/ui/label";
-	import { local } from "$lib/storage";
+	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
+	import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import { Label } from "#lib/components/ui/label/index.ts";
+	import type { GitHubRelease } from "#lib/server/github-api.ts";
+	import { local } from "#lib/storage.ts";
 
 	type Props = {
 		currentPackage: string;
@@ -127,7 +127,7 @@
 		const newUrl = new URL(page.url.href);
 		newUrl.searchParams.delete("reset");
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		pushState(newUrl, page.state);
+		void goto(newUrl, { state: page.state });
 	}
 </script>
 
@@ -137,7 +137,8 @@
 			<Dialog.Title>Date reset</Dialog.Title>
 			<Dialog.Description class="space-y-2">
 				<span class="block">
-					You've used the <pre class="inline-block">reset</pre>
+					You've used the
+					<pre class="inline-block">reset</pre>
 					query parameter. Do you really want to reset your last visit time for
 					<strong>
 						{applyAll ? "all visited" : "this"}
@@ -165,8 +166,8 @@
 						Reset using the current time
 					</Label>
 					<p class="text-sm text-muted-foreground">
-						Will reset to {dayFormatter.format(resetDate)} at {timeFormatter.format(currentDate)} instead
-						of {dayFormatter.format(resetDate)} at
+						Will reset to {dayFormatter.format(resetDate)} at
+						{timeFormatter.format(currentDate)} instead of {dayFormatter.format(resetDate)} at
 						{timeFormatter.format(new Date(0, 0, 0, 0, 0, 0, 0))}
 					</p>
 				</div>

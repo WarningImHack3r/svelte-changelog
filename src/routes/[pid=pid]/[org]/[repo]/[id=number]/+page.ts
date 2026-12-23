@@ -1,7 +1,8 @@
 import { definePageMetaTags } from "svelte-meta-tags";
-import { pidFormatter } from "$lib/strings";
+import { pidFormatter } from "#lib/strings.ts";
+import type { PageLoad } from "./$types";
 
-export function load({ data, url }) {
+export const load: PageLoad = ({ data, url }) => {
 	const element = pidFormatter.toHumanReadable(data.itemMetadata.type);
 	return {
 		...data,
@@ -27,4 +28,4 @@ export function load({ data, url }) {
 			}
 		})
 	};
-}
+};

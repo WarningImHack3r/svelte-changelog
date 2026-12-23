@@ -16,6 +16,8 @@ export function uniq<T, U>(arr: T[], uniqTransform: (item: T) => U) {
 	const track = new Set<U>();
 	return arr.filter(item => {
 		const value = uniqTransform(item);
-		return track.has(value) ? false : track.add(value);
+		if (track.has(value)) return false;
+		track.add(value);
+		return true;
 	});
 }

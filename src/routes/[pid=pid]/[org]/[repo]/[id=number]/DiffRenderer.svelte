@@ -5,15 +5,22 @@
 		type WorkerInitializationRenderOptions,
 		getOrCreateWorkerPoolSingleton
 	} from "@pierre/diffs/worker";
-	import type { PullRequestDetails } from "$lib/server/github-api";
-	import type { JSONCompatible } from "$lib/types";
+	import posthog from "posthog-js";
+	import type { PullRequestDetails } from "#lib/server/github-api.ts";
+	import type { JSONCompatible } from "#lib/types.ts";
 	import { workerFactory } from "./workers";
 
 	function getWorker(options: WorkerInitializationRenderOptions) {
 		if (!browser) return undefined; // worker is browser-only
 		return getOrCreateWorkerPoolSingleton({
 			poolOptions: {
-				workerFactory
+				workerFactory,
+				onWorkerError: (event, worker) => {
+					// Prevent the browser from reporting this error as uncaught.
+					event.preventDefault();
+					const message = "message" in event ? event.message : "worker script failed to load";
+					posthog.captureException(new Error("Diffs highlight worker failed"), { message, worker });
+				}
 			},
 			highlighterOptions: options
 		});
@@ -36,10 +43,9 @@
 		const aFile = `--- ${file.status === "added" ? "/dev/null" : file.filename}`;
 		const bFile = `+++ ${file.status === "removed" ? "/dev/null" : file.filename}`;
 		return file.patch || file.changes === 0
-			? pierreParsePatchFiles(
-					`${aFile}\n${bFile}\n${file.patch ?? ""}`,
-					`diff-${file.filename}-${file.sha ?? "unknown"}`
-				).flatMap(p =>
+			? pierreParsePatchFiles(`${aFile}\n${bFile}\n${file.patch ?? ""}`, {
+					cacheKeyPrefix: `diff-${file.filename}-${file.sha ?? "unknown"}`
+				}).flatMap(p =>
 					p.files.map(patchFile => {
 						let newType = patchFile.type;
 						switch (file.status) {
@@ -78,7 +84,7 @@
 	import { mode } from "mode-watcher";
 
 	type Props = FileDiffRenderProps<T> & {
-		options: FileDiffOptions<T>;
+		options: FileDiffOptions<T, undefined>;
 		langs?: (SupportedLanguages | (string & {}))[];
 	};
 
@@ -107,6 +113,10 @@
 					// for pure renames.
 					return { oldFile, newFile };
 				},
+				parseDiffOptions: {
+					preferredDiffLib: "@pierre/patches"
+				},
+				deferHydrationHighlight: true,
 				...options
 			},
 			getWorker({ ...options, langs })

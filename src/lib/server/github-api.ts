@@ -22,11 +22,11 @@ import type {
 } from "@octokit/graphql-schema";
 import { App, Octokit } from "octokit";
 import { type RedisClientType, type RedisJSON, createClient } from "redis";
-import parseChangelog from "$lib/changelog-parser";
-import { ddebug, derror } from "$lib/logging";
-import type { Repository } from "$lib/repositories";
-import { stringifyError } from "$lib/strings";
-import type { Issues, JSONCompatible, PID, Pulls } from "$lib/types";
+import parseChangelog from "#lib/changelog-parser.ts";
+import { ddebug, derror } from "#lib/logging.ts";
+import type { Repository } from "#lib/repositories.ts";
+import { stringifyError } from "#lib/strings.ts";
+import type { Issues, JSONCompatible, PID, Pulls } from "#lib/types.ts";
 import {
 	commit,
 	createOctokitResponse,
@@ -60,7 +60,14 @@ type KeyArg = string | number | boolean;
 type OwnerKeyType = "members";
 
 type RepoKeyType =
-	"releases" | "descriptions" | "issue" | "issues" | "pr" | "prs" | "discussion" | "discussions";
+	| "releases"
+	| "descriptions"
+	| "issue"
+	| "issues"
+	| "pr"
+	| "prs"
+	| "discussion"
+	| "discussions";
 
 export type ItemDetails = {
 	comments: Awaited<ReturnType<Issues["listComments"]>>["data"];
@@ -357,7 +364,7 @@ export class GitHubAPI {
 
 			const promise = (async () => {
 				const cachedValue = await self.#cache.get<Transformed>(cacheKey);
-				if (cachedValue) {
+				if (cachedValue !== null) {
 					ddebug(`Cache hit for ${cacheKey}`);
 					return cachedValue;
 				}
@@ -396,7 +403,7 @@ export class GitHubAPI {
 		const promise = (async () => {
 			let newValue: T | undefined;
 			const cachedValue = await this.#cache.get<T>(cacheKey);
-			if (cachedValue) {
+			if (cachedValue !== null) {
 				ddebug(`Cache hit for ${updateKey}`);
 				newValue = transform(cachedValue);
 			} else {
@@ -718,7 +725,12 @@ export class GitHubAPI {
 				linkedPRs.set(issueOrPr.number, this.#gqlToLinkedItem("pull", issueOrPr));
 			} else if ("source" in item) {
 				const referencedSubject = item.source;
-				if (!referencedSubject || !("number" in referencedSubject)) continue;
+				if (
+					referencedSubject === null ||
+					referencedSubject === undefined ||
+					!("number" in referencedSubject)
+				)
+					continue;
 				linkedPRs.set(referencedSubject.number, this.#gqlToLinkedItem("pull", referencedSubject));
 			}
 		}

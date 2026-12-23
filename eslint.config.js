@@ -1,4 +1,5 @@
 import { loadConfig } from "@sveltejs/load-config";
+import path from "node:path";
 import e18e from "@e18e/eslint-plugin";
 import eslint from "@eslint/js";
 import stylistic from "@stylistic/eslint-plugin";
@@ -6,11 +7,16 @@ import prettierConfig from "eslint-config-prettier/flat";
 import svelte from "eslint-plugin-svelte";
 import { defineConfig, globalIgnores, includeIgnoreFile } from "eslint/config";
 import globals from "globals";
-import path from "node:path";
 import tseslint from "typescript-eslint";
 
 // TODO: remove that once there is a built-in solution somewhere within Svelte ESLint packages
-const { config: svelteConfig } = await loadConfig(".", { traverse: false });
+const loadedConfig = await loadConfig(".", { traverse: false });
+const svelteConfig =
+	loadedConfig && "config" in loadedConfig
+		? loadedConfig.config
+		: (() => {
+				throw new Error("Failed to parse the Svelte config");
+			})();
 const gitignorePath = path.resolve(import.meta.dirname, ".gitignore");
 
 export default defineConfig(
@@ -29,7 +35,25 @@ export default defineConfig(
 				"error",
 				{
 					selector: "MemberExpression[object.name='console']",
-					message: "Use the custom log functions from '$lib/logging' instead of console."
+					message: "Use the custom log functions from '#lib/logging.js' instead of console."
+				}
+			],
+			"@typescript-eslint/strict-boolean-expressions": [
+				"error",
+				/*
+				 * This rule is configured very lax to basically only catch
+				 * non-primitives used as booleans unexpectedly.
+				 * I didn't find another config that feels right without impacting DX.
+				 */
+				{
+					allowAny: true, // won't happen, but necessary
+					allowNullableBoolean: true, // better DX
+					allowNullableEnum: true, // better DX
+					allowNullableNumber: true, // better DX
+					allowNullableObject: true,
+					allowNullableString: true, // better DX
+					allowNumber: true,
+					allowString: true
 				}
 			],
 			// Tweaked rules (already included above, but configured here)
@@ -85,7 +109,8 @@ export default defineConfig(
 	{
 		languageOptions: {
 			parserOptions: {
-				projectService: true
+				projectService: true,
+				extraFileExtensions: [".svelte"]
 			},
 			globals: {
 				...globals.browser,

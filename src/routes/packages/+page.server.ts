@@ -1,7 +1,8 @@
-import { discoverer } from "$lib/server/package-discoverer";
+import { discoverer } from "#lib/server/package-discoverer.ts";
 import { getAllPackagesReleases } from "../all-package-releases";
+import type { PageServerLoad } from "./$types";
 
-export async function load({ setHeaders, locals }) {
+export const load: PageServerLoad = async ({ setHeaders, locals }) => {
 	// Cache management
 	setHeaders({
 		"Cache-Control": `public, s-maxage=${60 * 60}, stale-while-revalidate=${365 * 24 * 60 * 60}`
@@ -15,4 +16,4 @@ export async function load({ setHeaders, locals }) {
 
 	// 3. Send all that down to the page's load function
 	return { allReleases };
-}
+};

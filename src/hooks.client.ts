@@ -1,25 +1,12 @@
+import type { HandleClientError } from "@sveltejs/kit/hooks";
 import posthog from "posthog-js";
-import { dfatal } from "$lib/logging";
-import { stringifyError } from "$lib/strings";
+import { dfatal } from "#lib/logging.ts";
+import { stringifyError } from "#lib/strings.ts";
 
-export function handleError({ error, status, event, message }) {
-	if (status === 404) return;
-
-	// Mitigate https://github.com/sveltejs/kit/issues/15425
-	if (
-		status === 500 &&
-		typeof error === "object" &&
-		error !== null &&
-		"status" in error &&
-		error.status !== status
-	)
-		return;
+export const handleError: HandleClientError = ({ kind, error, event }) => {
+	if (kind === "app" || kind === "framework") return;
 
 	const stringified = stringifyError(error);
-	dfatal(`[CLIENT][${status}] ${stringified}`);
-	posthog.captureException(error instanceof Error ? error : new Error(stringified), {
-		...event,
-		status_code: status,
-		error_message: message
-	});
-}
+	dfatal(`[CLIENT] ${stringified}`);
+	posthog.captureException(error instanceof Error ? error : new Error(stringified), event);
+};

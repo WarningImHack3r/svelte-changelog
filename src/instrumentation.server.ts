@@ -3,22 +3,25 @@ import { OTLPLogExporter } from "@opentelemetry/exporter-logs-otlp-http";
 import { resourceFromAttributes } from "@opentelemetry/resources";
 import { BatchLogRecordProcessor } from "@opentelemetry/sdk-logs";
 import { NodeSDK } from "@opentelemetry/sdk-node";
-import { siteRepoName } from "$lib/properties";
+import { PostHogContextSpanProcessor } from "posthog-node/otel";
+import { siteRepoName } from "#lib/properties.ts";
+import { client } from "#lib/server/posthog.ts";
 
 const sdk = new NodeSDK({
 	resource: resourceFromAttributes({
 		"service.name": siteRepoName
 	}),
+	spanProcessors: client ? [new PostHogContextSpanProcessor(client)] : undefined,
 	logRecordProcessors: POSTHOG_KEY
 		? [
-				new BatchLogRecordProcessor(
-					new OTLPLogExporter({
+				new BatchLogRecordProcessor({
+					exporter: new OTLPLogExporter({
 						url: "https://eu.i.posthog.com/i/v1/logs",
 						headers: {
 							Authorization: `Bearer ${POSTHOG_KEY}`
 						}
 					})
-				)
+				})
 			]
 		: undefined
 });

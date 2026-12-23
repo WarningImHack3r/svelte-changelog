@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import { siteLang } from "$lib/properties";
+	import { siteLang } from "#lib/properties.ts";
 
 	const listFormatter = new Intl.ListFormat(siteLang);
 </script>
@@ -8,21 +8,21 @@
 	import { untrack } from "svelte";
 	import { MediaQuery } from "svelte/reactivity";
 	import { scrollY } from "svelte/reactivity/window";
+	import { snapshot } from "$app/navigation";
 	import { navigating, page } from "$app/state";
 	import { ChevronUp, CircleAlert, CircleQuestionMark, Info, LoaderCircle } from "@lucide/svelte";
 	import { PersistedState } from "runed";
 	import { compare, compareReversed, getMinor, getPatch, tryParse } from "verkit";
-	import { groupBy } from "$lib/polyfills";
-	import { ALL_SLUG } from "$lib/types";
-	import * as Accordion from "$lib/components/ui/accordion";
-	import { Button } from "$lib/components/ui/button";
-	import { Separator } from "$lib/components/ui/separator";
-	import { Skeleton } from "$lib/components/ui/skeleton";
-	import * as Tooltip from "$lib/components/ui/tooltip";
-	import TopBanner from "$lib/components/TopBanner.svelte";
-	import { local } from "$lib/storage";
+	import TopBanner from "#lib/components/TopBanner.svelte";
+	import * as Accordion from "#lib/components/ui/accordion/index.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
+	import { groupBy } from "#lib/polyfills.ts";
+	import { local } from "#lib/storage.ts";
+	import { ALL_SLUG } from "#lib/types.ts";
 	import { getPackageSettings, settingsUtils } from "../settings.svelte";
-	import type { Snapshot } from "./$types";
 	import Header from "./Header.svelte";
 	import ReleaseCard from "./ReleaseCard.svelte";
 	import ResetDialog from "./ResetDialog.svelte";
@@ -99,15 +99,11 @@
 	let packageSettings = $derived(sharedSettings.get(data.currentPackage.pkg.name));
 
 	let lastUpdateDate = $state<Date>();
+	let visitKey = $derived(`last-visited-${data.currentPackage.pkg.name.replace(" ", "-")}`);
 	$effect(() => {
-		const lastVisit = local.getItem(
-			`last-visited-${data.currentPackage.pkg.name.replace(" ", "-")}`
-		);
+		const lastVisit = local.getItem(visitKey);
 		if (lastVisit) lastUpdateDate = new Date(lastVisit);
-		local.setItem(
-			`last-visited-${data.currentPackage.pkg.name.replace(" ", "-")}`,
-			new Date().toISOString()
-		);
+		local.setItem(visitKey, new Date().toISOString());
 	});
 
 	let displayableReleases = $derived(
@@ -180,10 +176,10 @@
 		)
 	);
 
-	export const snapshot: Snapshot<typeof expandableReleases> = {
+	snapshot<typeof expandableReleases>({
 		capture: () => expandableReleases,
 		restore: item => (expandableReleases = item)
-	};
+	});
 
 	/**
 	 * Regular expressions that represent changelog lines where support for something
@@ -400,7 +396,10 @@
 					<div class="mt-8">
 						<p class="font-display text-2xl font-semibold">Nothing to show here!</p>
 						<p class="text-lg tracking-tight">
-							{#if packageSettings.current.releasesType !== "all" || !packageSettings.current.showPrereleases}
+							{#if
+								packageSettings.current.releasesType !== "all" ||
+								!packageSettings.current.showPrereleases
+							}
 								Try adjusting your visibility settings in the sidebar.
 							{:else}
 								If there was content, it would be here. Probably.

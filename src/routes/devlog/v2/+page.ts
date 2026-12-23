@@ -1,8 +1,9 @@
 import { definePageMetaTags } from "svelte-meta-tags";
-import { siteName } from "$lib/properties";
+import { siteName } from "#lib/properties.ts";
+import type { PageLoad } from "./$types";
 
-export function load({ url }) {
-	return definePageMetaTags({
+export const load: PageLoad = ({ url }) =>
+	definePageMetaTags({
 		title: "v2 • Devlog",
 		description: `The development blog of ${siteName}`,
 		openGraph: {
@@ -20,4 +21,3 @@ export function load({ url }) {
 			cardType: "summary_large_image"
 		}
 	});
-}

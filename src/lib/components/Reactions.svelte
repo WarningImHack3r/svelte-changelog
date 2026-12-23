@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { ClassValue } from "svelte/elements";
 	import { toast } from "svelte-sonner";
-	import type { GitHubRelease } from "$lib/server/github-api";
-	import type { Entries, JSONCompatible } from "$lib/types";
-	import { Badge } from "$lib/components/ui/badge";
-	import ReactionToast from "$lib/components/ReactionToast.svelte";
+	import ReactionToast from "#lib/components/ReactionToast.svelte";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import type { GitHubRelease } from "#lib/server/github-api.ts";
+	import type { Entries, JSONCompatible } from "#lib/types.ts";
 
 	type Props = {
 		reactions?: JSONCompatible<GitHubRelease["reactions"]> | undefined;
@@ -39,7 +39,10 @@
 {#if reactions}
 	{let reactionEntries = $derived(
 		Object.entries(reactions)
-			.filter(([k, v]) => !["url", "total_count"].includes(k) && !!v)
+			.filter(
+				([k, v]) =>
+					!["url", "total_count"].includes(k) && (typeof v === "number" ? v > 0 : v !== "")
+			)
 			.toSorted(([a], [b]) => sortedEmojis.indexOf(a) - sortedEmojis.indexOf(b)) as Entries<
 			Record<ReactionKey, number>
 		>
@@ -52,7 +55,8 @@
 				onclick={() =>
 					toast(ReactionToast, {
 						componentProps: { href: reactionItemUrl }
-					})}
+					})
+				}
 			>
 				<span>{reactionsEmojis[key]}</span>
 				<span>{value}</span>

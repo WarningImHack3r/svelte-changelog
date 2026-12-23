@@ -2,14 +2,14 @@
 	import { resolve } from "$app/paths";
 	import { Image, Info, LoaderCircle, TriangleAlert } from "@lucide/svelte";
 	import remarkGitHub from "remark-github";
-	import { buttonVariants } from "$lib/components/ui/button";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import { Separator } from "$lib/components/ui/separator";
-	import * as Tooltip from "$lib/components/ui/tooltip";
-	import { animatedClasses } from "$lib/components/AnimatedButton.svelte";
-	import GHBadge from "$lib/components/GHBadge.svelte";
-	import MarkdownRenderer, { Transparent } from "$lib/components/MarkdownRenderer.svelte";
-	import { siteLang } from "$lib/properties";
+	import { animatedClasses } from "#lib/components/AnimatedButton.svelte";
+	import GHBadge from "#lib/components/GHBadge.svelte";
+	import MarkdownRenderer, { Transparent } from "#lib/components/MarkdownRenderer.svelte";
+	import { buttonVariants } from "#lib/components/ui/button/index.ts";
+	import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
+	import { siteLang } from "#lib/properties.ts";
 
 	let { data, params } = $props();
 
@@ -94,11 +94,11 @@
 	</div>
 {/snippet}
 
-<!-- prettier-ignore -->
+<!-- oxfmt-ignore -->
 {#snippet listItem(item: Item, link: string)}
-	{const lastUpdate = new Date(item.updated_at)}
-	{const createdAt = new Date(item.created_at)}
-	{const isUpdated = !areSameDay(lastUpdate, createdAt)}
+	{let lastUpdate = $derived(new Date(item.updated_at))}
+	{let createdAt = $derived(new Date(item.created_at))}
+	{let isUpdated = $derived(!areSameDay(lastUpdate, createdAt))}
 
 	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 	<a href={link} class="flex items-center gap-6 rounded-md px-4 py-3 transition-colors hover:bg-muted">
@@ -202,8 +202,10 @@
 			class="group *:underline-offset-4 after:ml-0.5 after:inline-block after:-translate-x-2 after:font-sans after:text-2xl after:opacity-0 after:transition after:content-['↗'] hover:after:translate-x-0 hover:after:opacity-100"
 		>
 			<span class="text-primary group-hover:underline">{params.org}</span><span
-				class="text-foreground no-underline">/</span
-			><wbr /><span class="text-primary group-hover:underline">{params.repo}</span>
+				class="text-foreground no-underline"
+			>
+				/
+			</span><wbr /><span class="text-primary group-hover:underline">{params.repo}</span>
 		</a>
 	</h1>
 	<div class="flex items-center gap-2">
@@ -225,7 +227,8 @@
 					authored by the org's members since last year.
 				</p>
 				<p>
-					For PRs, an additional filtering is performed to <em>not</em> pick any PR that fixes any issue.
+					For PRs, an additional filtering is performed to <em>not</em> pick any PR that fixes any
+					issue.
 				</p>
 				<p>Then, all of this is sorted by update date, and... that's it!</p>
 				<p>
@@ -242,7 +245,7 @@
 		pid: "pull",
 		org: pr.base.repo.owner.login,
 		repo: pr.base.repo.name,
-		id: `${pr.number}`
+		id: pr.number
 	})
 )}
 
@@ -254,7 +257,7 @@
 		pid: "discussions",
 		org,
 		repo,
-		id: `${d.number}`
+		id: d.number
 	});
 })}
 
@@ -267,6 +270,6 @@
 		pid: "issues",
 		org,
 		repo,
-		id: `${issue.number}`
+		id: issue.number
 	});
 })}

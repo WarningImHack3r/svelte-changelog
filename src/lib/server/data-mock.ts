@@ -7,6 +7,7 @@ import type { Discussion, GitHubRelease, Issue, PullRequest } from "./github-api
  * A wrapper for returning some data inside an OctokitResponse
  *
  * @param data the data to return
+ * @param url the optional URL to set in the response
  * @returns the formatted response for the given data
  */
 export function createOctokitResponse<T>(data: T, url = ""): OctokitResponse<T, 200> {
@@ -139,6 +140,7 @@ export const repo: PullRequest["head"]["repo"] = {
 	language: null,
 	has_issues: false,
 	has_projects: false,
+	// eslint-disable-next-line @typescript-eslint/no-deprecated
 	has_downloads: false,
 	has_wiki: false,
 	has_pages: false,
@@ -366,9 +368,11 @@ export const gqlRepo: GQLRepository = {
 	hasDiscussionsEnabled: false,
 	hasIssuesEnabled: false,
 	hasProjectsEnabled: false,
+	hasPullRequestsEnabled: false,
 	hasSponsorshipsEnabled: false,
 	hasVulnerabilityAlertsEnabled: false,
 	hasWikiEnabled: false,
+	// eslint-disable-next-line @typescript-eslint/no-deprecated
 	id: "",
 	isArchived: false,
 	isBlankIssuesEnabled: false,
@@ -391,7 +395,6 @@ export const gqlRepo: GQLRepository = {
 	openGraphImageUrl: "",
 	owner: {
 		anyPinnableItems: false,
-		auditLog: gqlArray,
 		avatarUrl: "",
 		bioHTML: "",
 		canReceiveOrganizationEmailsWhenNotificationsRestricted: false,
@@ -445,6 +448,7 @@ export const gqlRepo: GQLRepository = {
 		hovercard: {
 			contexts: []
 		},
+		// eslint-disable-next-line @typescript-eslint/no-deprecated
 		id: "",
 		ipAllowListEnabledSetting: undefined,
 		email: "",
@@ -475,8 +479,11 @@ export const gqlRepo: GQLRepository = {
 		pinnableItems: gqlArray,
 		pinnedItems: gqlArray,
 		pinnedItemsRemaining: 0,
+		// eslint-disable-next-line @typescript-eslint/no-deprecated
 		projects: gqlArray,
+		// eslint-disable-next-line @typescript-eslint/no-deprecated
 		projectsResourcePath: "",
+		// eslint-disable-next-line @typescript-eslint/no-deprecated
 		projectsUrl: "",
 		projectsV2: gqlArray,
 		publicKeys: gqlArray,
@@ -519,7 +526,9 @@ export const gqlRepo: GQLRepository = {
 		},
 		updatedAt: "",
 		url: "",
+		userViewType: "PUBLIC",
 		viewerCanChangePinnedItems: false,
+		// eslint-disable-next-line @typescript-eslint/no-deprecated
 		viewerCanCreateProjects: false,
 		viewerCanFollow: false,
 		viewerCanSponsor: false,
@@ -539,8 +548,11 @@ export const gqlRepo: GQLRepository = {
 		maximumManualReviewRequests: 0,
 		teamReviewRequests: false
 	},
+	// eslint-disable-next-line @typescript-eslint/no-deprecated
 	projects: gqlArray,
+	// eslint-disable-next-line @typescript-eslint/no-deprecated
 	projectsResourcePath: "",
+	// eslint-disable-next-line @typescript-eslint/no-deprecated
 	projectsUrl: "",
 	projectsV2: gqlArray,
 	pullRequests: gqlArray,
@@ -553,16 +565,21 @@ export const gqlRepo: GQLRepository = {
 	squashMergeAllowed: false,
 	squashMergeCommitMessage: "BLANK",
 	squashMergeCommitTitle: "PR_TITLE",
+	// eslint-disable-next-line @typescript-eslint/no-deprecated
 	squashPrTitleUsedAsDefault: false,
 	sshUrl: "",
 	stargazerCount: 0,
 	stargazers: gqlArray,
 	submodules: gqlArray,
+	suggestedActors: gqlArray,
 	updatedAt: "",
 	url: "",
 	usesCustomOpenGraphImage: false,
 	viewerCanAdminister: false,
+	viewerCanCreateIssues: false,
+	// eslint-disable-next-line @typescript-eslint/no-deprecated
 	viewerCanCreateProjects: false,
+	viewerCanSeeIssueFields: false,
 	viewerCanSubscribe: false,
 	viewerCanUpdateTopics: false,
 	viewerDefaultMergeMethod: "SQUASH",

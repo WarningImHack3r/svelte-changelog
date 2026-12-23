@@ -1,6 +1,7 @@
 import { rssHandler } from "../rss";
+import type { RequestHandler } from "./$types";
 
-export const GET = rssHandler(
+export const GET: RequestHandler = rssHandler(
 	feed =>
 		new Response(feed.json1(), {
 			headers: {

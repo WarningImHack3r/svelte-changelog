@@ -4,18 +4,18 @@
 	import { page } from "$app/state";
 	import { ChevronRight, Pin } from "@lucide/svelte";
 	import { PersistedState } from "runed";
-	import { getBadgeDataFromRecord, getUnvisitedReleases, isPackageNew } from "$lib/badges";
-	import type { GitHubRelease } from "$lib/server/github-api";
-	import type { CategorizedPackage } from "$lib/server/package-discoverer";
-	import { type PackageSettings, type Prettify, expandStates, releasesTypes } from "$lib/types";
-	import { cn } from "$lib/utils";
-	import { Badge } from "$lib/components/ui/badge";
-	import * as Card from "$lib/components/ui/card";
-	import { Checkbox } from "$lib/components/ui/checkbox";
-	import { Label } from "$lib/components/ui/label";
-	import { Separator } from "$lib/components/ui/separator";
-	import { Toggle } from "$lib/components/ui/toggle";
-	import * as ToggleGroup from "$lib/components/ui/toggle-group";
+	import { getBadgeDataFromRecord, getUnvisitedReleases, isPackageNew } from "#lib/badges.ts";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
+	import { Label } from "#lib/components/ui/label/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import * as ToggleGroup from "#lib/components/ui/toggle-group/index.ts";
+	import { Toggle } from "#lib/components/ui/toggle/index.ts";
+	import type { GitHubRelease } from "#lib/server/github-api.ts";
+	import type { CategorizedPackage } from "#lib/server/package-discoverer.ts";
+	import { type PackageSettings, type Prettify, expandStates, releasesTypes } from "#lib/types.ts";
+	import { cn } from "#lib/utils.ts";
 
 	type CleanRelease = { cleanName: string; cleanVersion: string } & GitHubRelease;
 
@@ -29,6 +29,7 @@
 				>[];
 			}
 		>[];
+
 		otherReleases?: Record<
 			string,
 			Promise<
@@ -99,7 +100,7 @@
 			<Card.Header class="grid-cols-2 items-center">
 				<Card.Title class="font-display text-2xl">Packages</Card.Title>
 				<a
-					href={resolve("/packages")}
+					href={resolve("packages")}
 					class="group ml-auto inline-flex items-center gap-1 text-primary underline-offset-4 hover:underline"
 				>
 					See all
@@ -126,11 +127,13 @@
 							<!-- Categories with multiple sub-items -->
 							<svelte:element
 								this={isCategoryActive ? "h3" : "a"}
-								href={isCategoryActive
-									? undefined
-									: resolve("/package/[...package]", {
-											package: category.slug
-										})}
+								href={
+									isCategoryActive
+										? undefined
+										: resolve("/package/[...package]", {
+												package: category.slug
+											})
+								}
 								class={[
 									"text-xl font-bold text-primary underline-offset-4",
 									{
@@ -148,9 +151,9 @@
 									{let linkedBadgeData = $derived(getBadgeDataFromRecord(otherReleases, pkg.name))}
 									<li class="group inline-flex w-full gap-1">
 										<Toggle
-											aria-label={pinnedROProxy.has(pkg.name)
-												? `Unpin ${pkg.name}`
-												: `Pin ${pkg.name}`}
+											aria-label={
+												pinnedROProxy.has(pkg.name) ? `Unpin ${pkg.name}` : `Pin ${pkg.name}`
+											}
 											size="sm"
 											pressed={pinnedROProxy.has(pkg.name)}
 											class="me-0.5 h-auto min-w-0 shrink-0 px-0 hover:bg-inherit hover:text-inherit hover:opacity-100 data-[state=off]:opacity-20 data-[state=off]:group-hover:opacity-50 data-[state=on]:*:fill-amber-500 data-[state=on]:*:stroke-amber-500 hover:data-[state=on]:*:fill-amber-500/30"

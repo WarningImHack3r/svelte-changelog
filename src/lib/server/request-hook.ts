@@ -1,7 +1,7 @@
 import { dev } from "$app/env";
 import { Octokit, RequestError } from "octokit";
 import { type RedisClientType, type RedisJSON } from "redis";
-import { ddebug as debug, derror as error, dlog as info, dwarn as warn } from "$lib/logging";
+import { ddebug as debug, derror as error, dlog as info, dwarn as warn } from "#lib/logging.ts";
 import { createOctokitResponse } from "./data-mock";
 import { KVCache } from "./kv";
 
@@ -142,7 +142,7 @@ function hookOctokit(octokit: Octokit, redisClient: RedisClientType) {
 					// "Not Modified", also necessarily HEAD or GET response
 					info(`Received Not Modified for ${cacheKey}, returning cached data`);
 					const cachedData = await kvJSON.get(kvKeys.data(cacheKey));
-					if (!cachedData) {
+					if (cachedData === null) {
 						// Desync between cached hashes and cached data, shouldn't happen
 						warn("Desync between cached data and cached hashes");
 						// Fix desync and exceptionally return uncached fresh data

@@ -12,8 +12,8 @@
 		ChevronDown,
 		ChevronRight,
 		House,
-		type Icon,
 		Lightbulb,
+		type LucideIcon,
 		Menu,
 		Monitor,
 		Moon,
@@ -35,25 +35,25 @@
 	} from "mode-watcher";
 	import { activeElement, PersistedState, PressedKeys } from "runed";
 	import { MetaTags, deepMerge } from "svelte-meta-tags";
-	import { news } from "$lib/news/news.json";
-	import { authorVCSProfile, authorVCSUsername, siteName, siteRepo } from "$lib/properties";
-	import type { Entries } from "$lib/types";
-	import { cn } from "$lib/utils";
-	import * as Alert from "$lib/components/ui/alert";
-	import { Button, buttonVariants } from "$lib/components/ui/button";
-	import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
-	import { Separator } from "$lib/components/ui/separator";
-	import * as Sheet from "$lib/components/ui/sheet";
-	import { Toaster } from "$lib/components/ui/sonner";
-	import { Toggle } from "$lib/components/ui/toggle";
-	import * as Tooltip from "$lib/components/ui/tooltip";
-	import AnimatedButton from "$lib/components/AnimatedButton.svelte";
-	import MarkdownRenderer from "$lib/components/MarkdownRenderer.svelte";
-	import ScreenSize from "$lib/components/ScreenSize.svelte";
-	import Snowflakes from "$lib/components/Snowflakes.svelte";
-	import { derror } from "$lib/logging";
-	import { waitFor } from "$lib/reactivity.svelte";
-	import { local } from "$lib/storage";
+	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
+	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
+	import ScreenSize from "#lib/components/ScreenSize.svelte";
+	import Snowflakes from "#lib/components/Snowflakes.svelte";
+	import * as Alert from "#lib/components/ui/alert/index.ts";
+	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import * as Sheet from "#lib/components/ui/sheet/index.ts";
+	import { Toaster } from "#lib/components/ui/sonner/index.ts";
+	import { Toggle } from "#lib/components/ui/toggle/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
+	import { derror } from "#lib/logging.ts";
+	import { news } from "#lib/news/news.json";
+	import { authorVCSProfile, authorVCSUsername, siteName, siteRepo } from "#lib/properties.ts";
+	import { waitFor } from "#lib/reactivity.svelte.ts";
+	import { local } from "#lib/storage.ts";
+	import type { Entries } from "#lib/types.ts";
+	import { cn } from "#lib/utils.ts";
 	import DesktopNavigation from "./DesktopNavigation.svelte";
 
 	let { data, children } = $props();
@@ -62,7 +62,9 @@
 	 * Prevent server desync in a forced way (more strictly than by default) and related hooks errors
 	 * Snippet from https://svelte.dev/docs/kit/configuration#version
 	 */
-	beforeNavigate(({ willUnload, to }) => {
+	beforeNavigate(({ willUnload, to, shallow, type }) => {
+		if (shallow && type === "goto") return;
+
 		if (updated.current && !willUnload && to?.url) {
 			location.href = to.url.href;
 		}
@@ -72,8 +74,9 @@
 	 * View Transitions API
 	 * https://svelte.dev/blog/view-transitions
 	 */
-	onNavigate(({ complete }) => {
-		if (!document.startViewTransition) return;
+	onNavigate(({ complete, shallow, type }) => {
+		if (shallow && type === "goto") return;
+		if (document.startViewTransition === undefined) return;
 
 		return new Promise(resolve =>
 			document.startViewTransition(async () => {
@@ -87,7 +90,7 @@
 		);
 	});
 	function withViewTransition(callback: () => void, ...types: string[]) {
-		if (!document.startViewTransition) {
+		if (document.startViewTransition === undefined) {
 			callback();
 			return;
 		}
@@ -115,7 +118,7 @@
 	type Mode = Parameters<typeof mwSetMode>[0]; // mode-watcher doesn't export the Mode type
 	type Theme = {
 		label: string;
-		icon: typeof Icon;
+		icon: LucideIcon;
 	};
 	const themes: Record<Mode, Theme> = {
 		light: {
@@ -176,23 +179,17 @@
 	// Navbar
 	const navbarBorderThreshold = 25;
 	const navbarItems: (NonNullable<ComponentProps<typeof DesktopNavigation>["items"]>[number] & {
-		icon: typeof Icon;
+		icon: LucideIcon;
 	})[] = [
 		{ name: "Home", icon: House, href: resolve("/") },
-		{
-			name: "Packages",
-			icon: Package,
-			href: resolve("/packages")
-		},
-		{
-			name: "Tracker",
-			icon: Radar,
-			href: resolve("/tracker")
-		},
-		{ name: "Devlog", icon: Newspaper, href: resolve("/devlog") }
+		{ name: "Packages", icon: Package, href: resolve("packages") },
+		{ name: "Tracker", icon: Radar, href: resolve("tracker") },
+		{ name: "Devlog", icon: Newspaper, href: resolve("devlog") }
 	];
-	let isPageDevlog = $derived(page.route.id?.startsWith(resolve("/devlog")) ?? false);
-	onNavigate(({ from, to, type }) => {
+	let isPageDevlog = $derived(page.route.id?.startsWith(resolve("devlog")) ?? false);
+
+	onNavigate(({ from, to, type, shallow }) => {
+		if (shallow && type === "goto") return;
 		if (from?.route.id === to?.route.id || type === "form") return;
 		open = false;
 	});
@@ -225,7 +222,7 @@
 		const closedNews = getClosedNewsIds();
 		const now = new Date();
 		newsToDisplay = news.find(
-			({ id, content, endDate }) => !closedNews.includes(id) && new Date(endDate) > now && content
+			({ id, content, endDate }) => !closedNews.includes(id) && new Date(endDate) > now && !!content
 		);
 	});
 </script>
@@ -279,8 +276,10 @@
 					</Sheet.Header>
 					<ul class="flex flex-col gap-1 px-2">
 						{#each navbarItems as item (item.name)}
-							{const link = item.href}
-							{const disabled = page.url.pathname.startsWith(link === "/" ? "/package/" : link)}
+							{let link = $derived(item.href)}
+							{let disabled = $derived(
+								page.url.pathname.startsWith(link === "/" ? "/package/" : link)
+							)}
 							<li
 								class="inline-flex items-center gap-3 rounded-md px-2 has-disabled:bg-accent has-disabled:opacity-50"
 							>
@@ -365,9 +364,7 @@
 					</AnimatedButton>
 					<DropdownMenu.Root
 						bind:open={themeSwitcherOpen}
-						// onOpenChangeComplete is not triggered on dropdown open, I need this other callback too
-						onOpenChange={() => (themeSwitcherFullyClosed = false)}
-						onOpenChangeComplete={changed => (themeSwitcherFullyClosed = changed === false)}
+						onOpenChangeComplete={changed => (themeSwitcherFullyClosed = !changed)}
 					>
 						<DropdownMenu.Trigger>
 							{#snippet child({ props })}
@@ -389,7 +386,9 @@
 							<DropdownMenu.Label>Theme</DropdownMenu.Label>
 							<DropdownMenu.Separator />
 							<DropdownMenu.RadioGroup bind:value={theme}>
-								{#each Object.entries(themes) as Entries<typeof themes> as [mode, availableTheme] (mode)}
+								{#each
+									Object.entries(themes) as Entries<typeof themes> as [mode, availableTheme] (mode)
+								}
 									<DropdownMenu.RadioItem
 										class="cursor-pointer data-disabled:opacity-75"
 										value={mode}
@@ -398,7 +397,8 @@
 											waitFor(() => themeSwitcherFullyClosed, true).then(() => {
 												if (mode === "system") resetMode();
 												else setMode(mode);
-											})}
+											})
+										}
 									>
 										<availableTheme.icon class="mr-2 size-4" />
 										<span>{availableTheme.label}</span>
@@ -471,7 +471,8 @@
 <footer class="mt-auto w-full border-t bg-background">
 	<div class="mx-auto flex h-12 w-full items-center px-8">
 		<p class="text-sm text-muted-foreground">
-			Built by <a
+			Built by
+			<a
 				href={authorVCSProfile}
 				target="_blank"
 				rel="external"

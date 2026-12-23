@@ -1,8 +1,9 @@
 import { error } from "@sveltejs/kit";
 import { resolve } from "$app/paths";
-import { siteName } from "$lib/properties";
-import { uniqueRepos } from "$lib/repositories";
-import { FULL_DETAILS_TTL, githubCache } from "$lib/server/github-api";
+import { siteName } from "#lib/properties.ts";
+import { uniqueRepos } from "#lib/repositories.ts";
+import { FULL_DETAILS_TTL, githubCache } from "#lib/server/github-api.ts";
+import type { PageServerLoad } from "./$types";
 
 // source: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword
 const closingKeywords = [
@@ -17,7 +18,7 @@ const closingKeywords = [
 	"resolved"
 ];
 
-export async function load({ params, setHeaders }) {
+export const load: PageServerLoad = async ({ params, setHeaders }) => {
 	setHeaders({
 		"Cache-Control": `public, max-age=${2 * 60}, s-maxage=${FULL_DETAILS_TTL}, stale-while-revalidate=${FULL_DETAILS_TTL / 2}`
 	});
@@ -28,14 +29,10 @@ export async function load({ params, setHeaders }) {
 			params.repo.localeCompare(name, undefined, { sensitivity: "base" }) === 0
 	);
 	if (!knownRepo) {
-		error(404, {
-			message: "Unknown repository",
+		error(404, "Unknown repository", {
 			description: `${siteName} can only track repositories it actively lists. Is this a false positive? Open an issue from the GitHub link in the navigation bar!`,
 			links: [
-				{
-					text: "Tracker home page",
-					href: resolve("/tracker")
-				},
+				{ text: "Tracker home page", href: resolve("tracker") },
 				{
 					text: `Visit ${params.org}/${params.repo} on GitHub`,
 					href: `https://github.com/${params.org}/${params.repo}`
@@ -105,4 +102,4 @@ export async function load({ params, setHeaders }) {
 			)
 			.catch(() => "Discussions are not available for this repo")
 	};
-}
+};

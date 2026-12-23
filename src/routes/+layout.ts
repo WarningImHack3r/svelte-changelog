@@ -2,11 +2,12 @@ import { browser, dev } from "$app/env";
 import { POSTHOG_KEY } from "$app/env/public";
 import posthog from "posthog-js";
 import { defineBaseMetaTags } from "svelte-meta-tags";
-import { siteName } from "$lib/properties";
+import { siteName } from "#lib/properties.ts";
+import type { LayoutLoad } from "./$types";
 
 let phInit = false;
 
-export function load({ url, data }) {
+export const load: LayoutLoad = ({ url, data }) => {
 	if (!phInit && browser && !dev && POSTHOG_KEY) {
 		posthog.init(POSTHOG_KEY, {
 			api_host: "/ingest",
@@ -48,4 +49,4 @@ export function load({ url, data }) {
 			}
 		})
 	};
-}
+};

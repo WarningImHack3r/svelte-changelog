@@ -1,11 +1,16 @@
 import { error } from "@sveltejs/kit";
-import { siteName } from "$lib/properties";
-import { tagResponse } from "$lib/server/cache";
-import { discoverer } from "$lib/server/package-discoverer";
-import { ALL_SLUG } from "$lib/types";
+import { siteName } from "#lib/properties.ts";
+import { tagResponse } from "#lib/server/cache.ts";
+import { discoverer } from "#lib/server/package-discoverer.ts";
+import { ALL_SLUG } from "#lib/types.ts";
 import { getPackageReleases, getPackagesReleases } from "../releases";
+import type { PageServerLoad } from "./$types";
 
-export async function load({ params: { package: slugPackage }, setHeaders, locals }) {
+export const load: PageServerLoad = async ({
+	params: { package: slugPackage },
+	setHeaders,
+	locals
+}) => {
 	// 1. Get all the discovered packages
 	const categorizedPackages = await discoverer.getOrDiscoverCategorized();
 
@@ -81,4 +86,4 @@ export async function load({ params: { package: slugPackage }, setHeaders, local
 	// 3. Return the data
 	const { releasesRepo: currentPackage, releases } = packageReleases;
 	return { currentPackage, releases };
-}
+};

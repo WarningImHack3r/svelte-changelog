@@ -1,4 +1,6 @@
 import { sveltekit } from "@sveltejs/kit/vite";
+import { svelteDevtools } from "@sveltejs/vite-devtools-svelte";
+import { sep } from "node:path";
 import posthog from "@posthog/rollup-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import adapter from "adapter-node-sea";
@@ -11,21 +13,29 @@ export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd(), "");
 
 	return {
+		build: {
+			rolldownOptions: {
+				devtools: {}
+			}
+		},
+		devtools: { apply: "serve" },
 		plugins: [
 			devtoolsJson(),
 			lucidePreprocess(),
 			shaker({ verbose: true }),
+			svelteDevtools(),
 			sveltekit({
+				// Force runes mode for the project, except for libraries. Can be removed in Svelte 6.
+				compilerOptions: {
+					runes: ({ filename }) => (filename.split(sep).includes("node_modules") ? undefined : true)
+				},
 				adapter: adapter(),
+				tracing: {
+					server: true
+				},
 				paths: {
 					// Required for PostHog — https://posthog.com/docs/libraries/svelte#configuring-session-replay-for-server-side-rendered-apps
 					relative: false
-				},
-				experimental: {
-					instrumentation: {
-						server: true
-					},
-					explicitEnvironmentVariables: true
 				}
 			}),
 			tailwindcss(),
@@ -36,6 +46,9 @@ export default defineConfig(({ mode }) => {
 						host: "https://eu.i.posthog.com"
 					})
 				: undefined
-		]
+		],
+		ssr: {
+			noExternal: ["tw-animate-css"]
+		}
 	};
 });

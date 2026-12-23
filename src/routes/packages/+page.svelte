@@ -2,10 +2,10 @@
 	import { resolve } from "$app/paths";
 	import { ChevronRight, Pin } from "@lucide/svelte";
 	import { PersistedState } from "runed";
-	import { getBadgeDataFromRecord, getUnvisitedReleases, isPackageNew } from "$lib/badges";
-	import { Badge } from "$lib/components/ui/badge";
-	import { Separator } from "$lib/components/ui/separator";
-	import { Toggle } from "$lib/components/ui/toggle";
+	import { getBadgeDataFromRecord, getUnvisitedReleases, isPackageNew } from "#lib/badges.ts";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import { Toggle } from "#lib/components/ui/toggle/index.ts";
 
 	let { data } = $props();
 
@@ -32,11 +32,13 @@
 		<li>
 			<svelte:element
 				this={isCategoryClickable ? "a" : "h3"}
-				href={isCategoryClickable
-					? resolve("/package/[...package]", {
-							package: category.slug
-						})
-					: undefined}
+				href={
+					isCategoryClickable
+						? resolve("/package/[...package]", {
+								package: category.slug
+							})
+						: undefined
+				}
 				class="group flex w-fit flex-col font-display sm:flex-row sm:items-baseline sm:gap-2"
 			>
 				<span class="text-3xl text-primary text-shadow-sm">{category.name}</span>

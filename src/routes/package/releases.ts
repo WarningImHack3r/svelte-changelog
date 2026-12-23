@@ -1,10 +1,10 @@
 import type { PostHog } from "posthog-node";
-import { compareReversed, isGreater, isValid } from "verkit";
-import { ddebug, dlog, dwarn } from "$lib/logging";
-import type { Repository } from "$lib/repositories";
-import { type GitHubRelease, githubCache } from "$lib/server/github-api";
-import type { discoverer } from "$lib/server/package-discoverer";
-import type { Prettify } from "$lib/types";
+import { compareReversed, isGreaterThan, isValid } from "verkit";
+import { ddebug, dlog, dwarn } from "#lib/logging.ts";
+import type { Repository } from "#lib/repositories.ts";
+import { type GitHubRelease, githubCache } from "#lib/server/github-api.ts";
+import type { discoverer } from "#lib/server/package-discoverer.ts";
+import type { Prettify } from "#lib/types.ts";
 
 /**
  * Get all the releases for a single package.
@@ -59,11 +59,13 @@ export async function getPackageReleases(
 				})
 				.filter(release => {
 					if (!release.tag_name) {
-						posthog?.captureException(new Error("Release with null tag_name"), undefined, {
-							packageName,
-							repoOwner: repo.repoOwner,
-							repoName: repo.repoName,
-							...release
+						posthog?.captureException(new Error("Release with null tag_name"), {
+							properties: {
+								packageName,
+								repoOwner: repo.repoOwner,
+								repoName: repo.repoName,
+								...release
+							}
 						});
 						try {
 							dwarn(`Empty release tag name: ${JSON.stringify(release)}`);
@@ -85,12 +87,14 @@ export async function getPackageReleases(
 						return false;
 					}
 					if (!isValid(version)) {
-						posthog?.captureException(new Error("Invalid version"), undefined, {
-							repo: `${repo.repoOwner}/${repo.repoName}`,
-							packageName,
-							tag: release.tag_name,
-							parsedName: name,
-							parsedVersion: version
+						posthog?.captureException(new Error("Invalid version"), {
+							properties: {
+								repo: `${repo.repoOwner}/${repo.repoName}`,
+								packageName,
+								tag: release.tag_name,
+								parsedName: name,
+								parsedVersion: version
+							}
 						});
 						dwarn(
 							`Invalid version from \`metadataFromTag\` "${version}" gotten from ${release.tag_name}`
@@ -139,7 +143,7 @@ export async function getPackageReleases(
 			releases.push({ cleanName, cleanVersion, ...release });
 
 			// If it is newer than the newest we got, set this repo as the "final repo"
-			if (!currentNewestVersion || isGreater(cleanVersion, currentNewestVersion)) {
+			if (!currentNewestVersion || isGreaterThan(cleanVersion, currentNewestVersion)) {
 				ddebug(
 					`Current newest version "${currentNewestVersion ?? "<none>"}" doesn't exist or is lesser than ${cleanVersion}, setting ${repo.repoOwner}/${repo.repoName} as candidate repo`
 				);
