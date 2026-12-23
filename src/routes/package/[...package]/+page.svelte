@@ -396,7 +396,10 @@
 					<div class="mt-8">
 						<p class="font-display text-2xl font-semibold">Nothing to show here!</p>
 						<p class="text-lg tracking-tight">
-							{#if packageSettings.current.releasesType !== "all" || !packageSettings.current.showPrereleases}
+							{#if
+								packageSettings.current.releasesType !== "all" ||
+								!packageSettings.current.showPrereleases
+							}
 								Try adjusting your visibility settings in the sidebar.
 							{:else}
 								If there was content, it would be here. Probably.

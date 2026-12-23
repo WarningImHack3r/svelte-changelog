@@ -37,13 +37,15 @@
 						<!-- Status -->
 						<GHBadge
 							type={entity.type}
-							status={entity.state === "MERGED"
-								? "merged"
-								: entity.state === "OPEN"
-									? "open"
-									: entity.stateReason === "COMPLETED"
-										? "solved"
-										: "closed"}
+							status={
+								entity.state === "MERGED"
+									? "merged"
+									: entity.state === "OPEN"
+										? "open"
+										: entity.stateReason === "COMPLETED"
+											? "solved"
+											: "closed"
+							}
 							mode="minimal"
 							class="shrink-0"
 						/>

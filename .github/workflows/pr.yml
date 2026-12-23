@@ -7,7 +7,6 @@ on:
       - static/**
       - package.json
       - pnpm-lock.yaml
-      - .prettierrc
       - "*.config.*s"
       - tsconfig.json
       - .github/workflows/*
@@ -105,7 +104,7 @@ jobs:
             elif [[ $file = pnpm-lock.yaml ]]; then
               echo "$file changes dependencies"
               deps_changes=true
-            elif [[ $file = *.config.*s ]] || [[ $file = *prettier* ]] || [[ $file = tsconfig.json ]]; then
+            elif [[ $file = *.config.*s ]] || [[ $file = tsconfig.json ]]; then
               echo "$file changes config"
               config_changes=true
             fi
@@ -124,17 +123,17 @@ jobs:
         if: steps.changed-files.outputs.code_changes == 'true'
         run: pnpm check:ci
 
-      - name: ✨ Check style with Prettier & ESLint
-        id: prettier-eslint
+      - name: ✨ Check style with Oxfmt & ESLint
+        id: format-lint
         if: steps.changed-files.outputs.code_changes == 'true' || steps.changed-files.outputs.config_changes == 'true' || steps.changed-files.outputs.deps_changes == 'true'
         run: pnpm lint
 
       - name: 🔧 Fix lint
-        if: failure() && needs.permissions-check.outputs.has-permissions == 'true' && (steps.svelte-format.outcome == 'failure' || steps.prettier-eslint.outcome == 'failure')
+        if: failure() && needs.permissions-check.outputs.has-permissions == 'true' && (steps.svelte-format.outcome == 'failure' || steps.format-lint.outcome == 'failure')
         run: pnpm format && pnpm eslint --fix .
 
       - name: 📤 Commit lint fixes
-        if: failure() && needs.permissions-check.outputs.has-permissions == 'true' && (steps.svelte-format.outcome == 'failure' || steps.prettier-eslint.outcome == 'failure')
+        if: failure() && needs.permissions-check.outputs.has-permissions == 'true' && (steps.svelte-format.outcome == 'failure' || steps.format-lint.outcome == 'failure')
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: Fix lint

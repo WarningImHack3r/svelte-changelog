@@ -359,9 +359,11 @@
 <Accordion.Item
 	id={release.cleanVersion}
 	value={`${release.id}`}
-	style={isLikelySecurityFix
-		? "--dark-destructive-bg: color-mix(in oklab, var(--color-destructive) 25%, var(--color-background))"
-		: undefined}
+	style={
+		isLikelySecurityFix
+			? "--dark-destructive-bg: color-mix(in oklab, var(--color-destructive) 25%, var(--color-background))"
+			: undefined
+	}
 	class={[
 		"scroll-mt-20 rounded-md border-b-0 bg-background shadow-lg outline outline-transparent transition-colors duration-300 *:data-accordion-content:rounded-b-md *:data-accordion-content:bg-accent/30 data-[state=open]:outline-muted-foreground/20",
 		{
@@ -404,7 +406,8 @@
 													document.body.scrollHeight - node.getBoundingClientRect().top - 12,
 												duration: 5_000,
 												colors: ["orange", "white"]
-											}))(node)}
+											}))(node)
+										}
 									></div>
 								{/if}
 							</Tooltip.Trigger>

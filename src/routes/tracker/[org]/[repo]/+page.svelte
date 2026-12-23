@@ -94,7 +94,7 @@
 	</div>
 {/snippet}
 
-<!-- prettier-ignore -->
+<!-- oxfmt-ignore -->
 {#snippet listItem(item: Item, link: string)}
 	{let lastUpdate = $derived(new Date(item.updated_at))}
 	{let createdAt = $derived(new Date(item.created_at))}
@@ -227,7 +227,8 @@
 					authored by the org's members since last year.
 				</p>
 				<p>
-					For PRs, an additional filtering is performed to <em>not</em> pick any PR that fixes any issue.
+					For PRs, an additional filtering is performed to <em>not</em> pick any PR that fixes any
+					issue.
 				</p>
 				<p>Then, all of this is sorted by update date, and... that's it!</p>
 				<p>

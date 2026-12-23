@@ -386,7 +386,9 @@
 							<DropdownMenu.Label>Theme</DropdownMenu.Label>
 							<DropdownMenu.Separator />
 							<DropdownMenu.RadioGroup bind:value={theme}>
-								{#each Object.entries(themes) as Entries<typeof themes> as [mode, availableTheme] (mode)}
+								{#each
+									Object.entries(themes) as Entries<typeof themes> as [mode, availableTheme] (mode)
+								}
 									<DropdownMenu.RadioItem
 										class="cursor-pointer data-disabled:opacity-75"
 										value={mode}
@@ -395,7 +397,8 @@
 											waitFor(() => themeSwitcherFullyClosed, true).then(() => {
 												if (mode === "system") resetMode();
 												else setMode(mode);
-											})}
+											})
+										}
 									>
 										<availableTheme.icon class="mr-2 size-4" />
 										<span>{availableTheme.label}</span>
@@ -468,7 +471,8 @@
 <footer class="mt-auto w-full border-t bg-background">
 	<div class="mx-auto flex h-12 w-full items-center px-8">
 		<p class="text-sm text-muted-foreground">
-			Built by <a
+			Built by
+			<a
 				href={authorVCSProfile}
 				target="_blank"
 				rel="external"

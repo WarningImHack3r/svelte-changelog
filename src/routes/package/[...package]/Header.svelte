@@ -133,7 +133,8 @@
 								toast.error("Failed to copy", {
 									description: `Could not copy "${packageInfo.name}" to your clipboard: ${stringifyError(e)}"`
 								})
-							)}
+							)
+					}
 				>
 					<Copy class="size-4 text-muted-foreground hover:text-primary-foreground md:size-5" />
 				</button>

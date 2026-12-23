@@ -32,11 +32,13 @@
 		<li>
 			<svelte:element
 				this={isCategoryClickable ? "a" : "h3"}
-				href={isCategoryClickable
-					? resolve("/package/[...package]", {
-							package: category.slug
-						})
-					: undefined}
+				href={
+					isCategoryClickable
+						? resolve("/package/[...package]", {
+								package: category.slug
+							})
+						: undefined
+				}
 				class="group flex w-fit flex-col font-display sm:flex-row sm:items-baseline sm:gap-2"
 			>
 				<span class="text-3xl text-primary text-shadow-sm">{category.name}</span>

@@ -55,7 +55,8 @@
 				onclick={() =>
 					toast(ReactionToast, {
 						componentProps: { href: reactionItemUrl }
-					})}
+					})
+				}
 			>
 				<span>{reactionsEmojis[key]}</span>
 				<span>{value}</span>

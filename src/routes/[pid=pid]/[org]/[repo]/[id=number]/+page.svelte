@@ -153,17 +153,19 @@
 				>
 					<GHBadge
 						type={metadata.type}
-						status={info.state === "closed"
-							? "merged" in info
-								? info.merged
-									? "merged"
-									: "closed"
-								: "state_reason" in info && info.state_reason === "completed"
-									? "solved"
-									: "closed"
-							: "draft" in info && info.draft
-								? "draft"
-								: "open"}
+						status={
+							info.state === "closed"
+								? "merged" in info
+									? info.merged
+										? "merged"
+										: "closed"
+									: "state_reason" in info && info.state_reason === "completed"
+										? "solved"
+										: "closed"
+								: "draft" in info && info.draft
+									? "draft"
+									: "open"
+						}
 					/>
 				</Tooltip.Trigger>
 				<Tooltip.Content
@@ -252,9 +254,9 @@
 			<CollapsibleComments
 				itemId={info.id}
 				{comments}
-				chosenCommentUrl={"answer_html_url" in info
-					? (info.answer_html_url ?? undefined)
-					: undefined}
+				chosenCommentUrl={
+					"answer_html_url" in info ? (info.answer_html_url ?? undefined) : undefined
+				}
 				currentRepo={{
 					owner: metadata.org,
 					name: metadata.repo

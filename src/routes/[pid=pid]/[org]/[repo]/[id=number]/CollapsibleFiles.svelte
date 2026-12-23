@@ -45,7 +45,8 @@
 					posthog.captureException(e instanceof Error ? e : new Error("Diff rendering error"), {
 						fileName: patch.name,
 						pr: route
-					})}
+					})
+				}
 			>
 				{#snippet failed(_error, reset)}
 					<div
@@ -85,14 +86,10 @@
 		<span class="font-semibold">Total</span>
 		<span class="space-x-0.5 font-mono">
 			{#if deletions}
-				<span class="text-destructive">
-					-{deletions}
-				</span>
+				<span class="text-destructive">-{deletions}</span>
 			{/if}
 			{#if additions}
-				<span class="text-green-500">
-					+{additions}
-				</span>
+				<span class="text-green-500">+{additions}</span>
 			{/if}
 		</span>
 	</div>
