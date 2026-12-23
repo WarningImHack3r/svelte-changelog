@@ -1,8 +1,9 @@
 import { error } from "@sveltejs/kit";
 import { resolve } from "$app/paths";
 import { siteName } from "#lib/properties.ts";
+import type { PageServerLoad } from "./$types";
 
-export function load({ params }) {
+export const load: PageServerLoad = ({ params }) =>
 	error(400, "Unable to visit an organization/user", {
 		description: `Paste a whole PR/issue/discussion link to display it in ${siteName}.`,
 		links: [
@@ -16,4 +17,3 @@ export function load({ params }) {
 			}
 		]
 	});
-}

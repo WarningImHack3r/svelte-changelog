@@ -2,8 +2,9 @@ import { error, redirect } from "@sveltejs/kit";
 import { resolve } from "$app/paths";
 import { siteName } from "#lib/properties.ts";
 import { publicRepos } from "#lib/repositories.ts";
+import type { PageServerLoad } from "./$types";
 
-export function load({ params: { org, repo, tag } }) {
+export const load: PageServerLoad = ({ params: { org, repo, tag } }) => {
 	const repository = publicRepos.find(
 		({ repoOwner, repoName }) =>
 			org.localeCompare(repoOwner, undefined, { sensitivity: "base" }) === 0 &&
@@ -48,4 +49,4 @@ export function load({ params: { org, repo, tag } }) {
 			package: name
 		})
 	);
-}
+};

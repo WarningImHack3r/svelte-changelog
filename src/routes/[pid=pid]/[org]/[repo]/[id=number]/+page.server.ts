@@ -7,10 +7,15 @@ import { FULL_DETAILS_TTL, githubCache } from "#lib/server/github-api.ts";
 import { discoverer } from "#lib/server/package-discoverer.ts";
 import { pidFormatter } from "#lib/strings.ts";
 import type { BranchCommit } from "#lib/types.ts";
+import type { PageServerLoad } from "./$types";
 
 const versionDigitsRegex = /\d\.\d/;
 
-export async function load({ params: { pid: type, org, repo, id }, fetch, setHeaders }) {
+export const load: PageServerLoad = async ({
+	params: { pid: type, org, repo, id },
+	fetch,
+	setHeaders
+}) => {
 	setHeaders({
 		"Cache-Control": `public, max-age=${2 * 60}, s-maxage=${FULL_DETAILS_TTL}, stale-while-revalidate=${FULL_DETAILS_TTL / 2}`
 	});
@@ -111,4 +116,4 @@ export async function load({ params: { pid: type, org, repo, id }, fetch, setHea
 				.catch(reject);
 		})
 	};
-}
+};
