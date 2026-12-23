@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { ClassValue } from "svelte/elements";
 	import { toast } from "svelte-sonner";
+	import ReactionToast from "#lib/components/ReactionToast.svelte";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
 	import type { GitHubRelease } from "#lib/server/github-api.ts";
 	import type { Entries, JSONCompatible } from "#lib/types.ts";
-	import { Badge } from "#lib/components/ui/badge/index.ts";
-	import ReactionToast from "#lib/components/ReactionToast.svelte";
 
 	type Props = {
 		reactions?: JSONCompatible<GitHubRelease["reactions"]> | undefined;

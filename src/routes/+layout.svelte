@@ -35,10 +35,10 @@
 	} from "mode-watcher";
 	import { activeElement, PersistedState, PressedKeys } from "runed";
 	import { MetaTags, deepMerge } from "svelte-meta-tags";
-	import { news } from "#lib/news/news.json";
-	import { authorVCSProfile, authorVCSUsername, siteName, siteRepo } from "#lib/properties.ts";
-	import type { Entries } from "#lib/types.ts";
-	import { cn } from "#lib/utils.ts";
+	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
+	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
+	import ScreenSize from "#lib/components/ScreenSize.svelte";
+	import Snowflakes from "#lib/components/Snowflakes.svelte";
 	import * as Alert from "#lib/components/ui/alert/index.ts";
 	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
 	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
@@ -47,14 +47,14 @@
 	import { Toaster } from "#lib/components/ui/sonner/index.ts";
 	import { Toggle } from "#lib/components/ui/toggle/index.ts";
 	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
-	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
-	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
-	import ScreenSize from "#lib/components/ScreenSize.svelte";
-	import Snowflakes from "#lib/components/Snowflakes.svelte";
-	import DesktopNavigation from "./DesktopNavigation.svelte";
 	import { derror } from "#lib/logging.ts";
+	import { news } from "#lib/news/news.json";
+	import { authorVCSProfile, authorVCSUsername, siteName, siteRepo } from "#lib/properties.ts";
 	import { waitFor } from "#lib/reactivity.svelte.ts";
 	import { local } from "#lib/storage.ts";
+	import type { Entries } from "#lib/types.ts";
+	import { cn } from "#lib/utils.ts";
+	import DesktopNavigation from "./DesktopNavigation.svelte";
 
 	let { data, children } = $props();
 

@@ -2,13 +2,13 @@
 	import { resolve } from "$app/paths";
 	import { Image, Info, LoaderCircle, TriangleAlert } from "@lucide/svelte";
 	import remarkGitHub from "remark-github";
+	import { animatedClasses } from "#lib/components/AnimatedButton.svelte";
+	import GHBadge from "#lib/components/GHBadge.svelte";
+	import MarkdownRenderer, { Transparent } from "#lib/components/MarkdownRenderer.svelte";
 	import { buttonVariants } from "#lib/components/ui/button/index.ts";
 	import * as Dialog from "#lib/components/ui/dialog/index.ts";
 	import { Separator } from "#lib/components/ui/separator/index.ts";
 	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
-	import { animatedClasses } from "#lib/components/AnimatedButton.svelte";
-	import GHBadge from "#lib/components/GHBadge.svelte";
-	import MarkdownRenderer, { Transparent } from "#lib/components/MarkdownRenderer.svelte";
 	import { siteLang } from "#lib/properties.ts";
 
 	let { data, params } = $props();

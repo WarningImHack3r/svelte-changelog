@@ -7,14 +7,14 @@
 	import { ChevronRight, Copy, Rss } from "@lucide/svelte";
 	import posthog from "posthog-js";
 	import { toast } from "svelte-sonner";
-	import type { Package } from "#lib/server/package-discoverer.ts";
-	import { stringifyError } from "#lib/strings.ts";
-	import { Button } from "#lib/components/ui/button/index.ts";
-	import * as Collapsible from "#lib/components/ui/collapsible/index.ts";
-	import { Separator } from "#lib/components/ui/separator/index.ts";
 	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
 	import AnimatedCollapsibleContent from "#lib/components/AnimatedCollapsibleContent.svelte";
 	import MarkdownRenderer, { Transparent } from "#lib/components/MarkdownRenderer.svelte";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Collapsible from "#lib/components/ui/collapsible/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import type { Package } from "#lib/server/package-discoverer.ts";
+	import { stringifyError } from "#lib/strings.ts";
 
 	type Props = {
 		packageInfo: Package & {

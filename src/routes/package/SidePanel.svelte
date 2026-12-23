@@ -5,17 +5,17 @@
 	import { ChevronRight, Pin } from "@lucide/svelte";
 	import { PersistedState } from "runed";
 	import { getBadgeDataFromRecord, getUnvisitedReleases, isPackageNew } from "#lib/badges.ts";
-	import type { GitHubRelease } from "#lib/server/github-api.ts";
-	import type { CategorizedPackage } from "#lib/server/package-discoverer.ts";
-	import { type PackageSettings, type Prettify, expandStates, releasesTypes } from "#lib/types.ts";
-	import { cn } from "#lib/utils.ts";
 	import { Badge } from "#lib/components/ui/badge/index.ts";
 	import * as Card from "#lib/components/ui/card/index.ts";
 	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
 	import { Label } from "#lib/components/ui/label/index.ts";
 	import { Separator } from "#lib/components/ui/separator/index.ts";
-	import { Toggle } from "#lib/components/ui/toggle/index.ts";
 	import * as ToggleGroup from "#lib/components/ui/toggle-group/index.ts";
+	import { Toggle } from "#lib/components/ui/toggle/index.ts";
+	import type { GitHubRelease } from "#lib/server/github-api.ts";
+	import type { CategorizedPackage } from "#lib/server/package-discoverer.ts";
+	import { type PackageSettings, type Prettify, expandStates, releasesTypes } from "#lib/types.ts";
+	import { cn } from "#lib/utils.ts";
 
 	type CleanRelease = { cleanName: string; cleanVersion: string } & GitHubRelease;
 

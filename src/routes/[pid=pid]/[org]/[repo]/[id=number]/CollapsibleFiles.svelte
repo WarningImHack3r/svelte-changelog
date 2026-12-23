@@ -2,10 +2,10 @@
 	import type { ResolvedPathname } from "$app/types";
 	import { FileDiff } from "@lucide/svelte";
 	import posthog from "posthog-js";
-	import type { PullRequestDetails } from "#lib/server/github-api.ts";
-	import type { JSONCompatible } from "#lib/types.ts";
 	import { Button } from "#lib/components/ui/button/index.ts";
 	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import type { PullRequestDetails } from "#lib/server/github-api.ts";
+	import type { JSONCompatible } from "#lib/types.ts";
 	import BottomCollapsible from "./BottomCollapsible.svelte";
 	import DiffRenderer, { parsePatchFiles } from "./DiffRenderer.svelte";
 	import { highlighter } from "./syntax-highlighting";

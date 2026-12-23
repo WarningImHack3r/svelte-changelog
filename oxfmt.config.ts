@@ -18,10 +18,7 @@ export default defineConfig({
 				elementNamePattern: ["@sveltejs/kit", "@sveltejs/kit/**"]
 			},
 			{ groupName: "sveltejs", elementNamePattern: ["@sveltejs/**"] },
-			{ groupName: "kit-virtual", elementNamePattern: ["$app/**", "$env/**"] },
-			{ groupName: "ui", elementNamePattern: ["#lib/components/ui/**"] },
-			{ groupName: "components", elementNamePattern: ["#lib/components/**"] },
-			{ groupName: "lib", elementNamePattern: ["#lib/**"] }
+			{ groupName: "kit-virtual", elementNamePattern: ["$app/**", "$env/**"] }
 		],
 		groups: [
 			"svelte",
@@ -29,11 +26,12 @@ export default defineConfig({
 			"sveltekit",
 			"sveltejs",
 			"kit-virtual",
-			["builtin", "external"],
-			"lib",
-			"ui",
-			"components",
-			["parent", "sibling", "index"]
+			"builtin",
+			"external",
+			["internal", "subpath"],
+			["parent", "sibling", "index"],
+			"style",
+			"unknown"
 		]
 	},
 	ignorePatterns: [

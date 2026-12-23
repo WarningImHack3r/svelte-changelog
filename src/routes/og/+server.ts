@@ -8,8 +8,8 @@ import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 import { html } from "satori-html";
 import type { RequestHandler } from "./$types";
-import Thumbnail from "./Thumbnail.svelte";
 import { OG_HEIGHT, OG_WIDTH } from "./constants";
+import Thumbnail from "./Thumbnail.svelte";
 
 const sansFont = read(Pretendard).arrayBuffer();
 const sansFontSemibold = read(PretendardSemibold).arrayBuffer();
