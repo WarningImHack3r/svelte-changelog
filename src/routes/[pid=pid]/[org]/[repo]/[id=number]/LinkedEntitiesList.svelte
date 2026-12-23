@@ -4,15 +4,15 @@
 	import { ArrowUpRight } from "@lucide/svelte";
 	import remarkGemoji from "remark-gemoji";
 	import remarkGitHub from "remark-github";
-	import { siteName } from "#lib/properties.ts";
-	import type { LinkedItem } from "#lib/server/github-api.ts";
-	import type { JSONCompatible } from "#lib/types.ts";
-	import * as Accordion from "#lib/components/ui/accordion/index.ts";
-	import * as Avatar from "#lib/components/ui/avatar/index.ts";
 	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
 	import GHBadge from "#lib/components/GHBadge.svelte";
 	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
 	import Reactions from "#lib/components/Reactions.svelte";
+	import * as Accordion from "#lib/components/ui/accordion/index.ts";
+	import * as Avatar from "#lib/components/ui/avatar/index.ts";
+	import { siteName } from "#lib/properties.ts";
+	import type { LinkedItem } from "#lib/server/github-api.ts";
+	import type { JSONCompatible } from "#lib/types.ts";
 	import { dateTimeFormatter, externalEntityLink } from "./formatters";
 	import { shikiPlugin } from "./syntax-highlighting";
 
@@ -37,13 +37,15 @@
 						<!-- Status -->
 						<GHBadge
 							type={entity.type}
-							status={entity.state === "MERGED"
-								? "merged"
-								: entity.state === "OPEN"
-									? "open"
-									: entity.stateReason === "COMPLETED"
-										? "solved"
-										: "closed"}
+							status={
+								entity.state === "MERGED"
+									? "merged"
+									: entity.state === "OPEN"
+										? "open"
+										: entity.stateReason === "COMPLETED"
+											? "solved"
+											: "closed"
+							}
 							mode="minimal"
 							class="shrink-0"
 						/>

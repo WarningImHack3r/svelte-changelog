@@ -13,12 +13,12 @@
 	import { ChevronUp, CircleAlert, CircleQuestionMark, Info, LoaderCircle } from "@lucide/svelte";
 	import { PersistedState } from "runed";
 	import { compare, compareReversed, getMinor, getPatch, tryParse } from "verkit";
+	import TopBanner from "#lib/components/TopBanner.svelte";
 	import * as Accordion from "#lib/components/ui/accordion/index.ts";
 	import { Button } from "#lib/components/ui/button/index.ts";
 	import { Separator } from "#lib/components/ui/separator/index.ts";
 	import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
 	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
-	import TopBanner from "#lib/components/TopBanner.svelte";
 	import { groupBy } from "#lib/polyfills.ts";
 	import { local } from "#lib/storage.ts";
 	import { ALL_SLUG } from "#lib/types.ts";
@@ -396,7 +396,10 @@
 					<div class="mt-8">
 						<p class="font-display text-2xl font-semibold">Nothing to show here!</p>
 						<p class="text-lg tracking-tight">
-							{#if packageSettings.current.releasesType !== "all" || !packageSettings.current.showPrereleases}
+							{#if
+								packageSettings.current.releasesType !== "all" ||
+								!packageSettings.current.showPrereleases
+							}
 								Try adjusting your visibility settings in the sidebar.
 							{:else}
 								If there was content, it would be here. Probably.

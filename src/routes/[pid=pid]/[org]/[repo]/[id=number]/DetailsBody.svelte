@@ -5,14 +5,14 @@
 	import rehypeSlug from "rehype-slug";
 	import remarkGemoji from "remark-gemoji";
 	import remarkGitHub from "remark-github";
-	import { siteName } from "#lib/properties.ts";
-	import type { GitHubRelease } from "#lib/server/github-api.ts";
-	import type { ConditionalKeys, JSONCompatible, RemoveIndexSignature } from "#lib/types.ts";
-	import { Button } from "#lib/components/ui/button/index.ts";
-	import * as HoverCard from "#lib/components/ui/hover-card/index.ts";
 	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
 	import Reactions from "#lib/components/Reactions.svelte";
 	import LinkRenderer from "#lib/components/renderers/LinkRenderer.svelte";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as HoverCard from "#lib/components/ui/hover-card/index.ts";
+	import { siteName } from "#lib/properties.ts";
+	import type { GitHubRelease } from "#lib/server/github-api.ts";
+	import type { ConditionalKeys, JSONCompatible, RemoveIndexSignature } from "#lib/types.ts";
 	import { shikiPlugin } from "./syntax-highlighting";
 
 	type Props = {

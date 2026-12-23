@@ -7,8 +7,7 @@ README.md
 LICENSE
 .env.*
 .npmrc
-.prettierignore
-.prettierrc
+oxfmt.config.ts
 eslint.config.js
 .svelte-kit
 node_modules

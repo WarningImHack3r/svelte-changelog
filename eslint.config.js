@@ -1,4 +1,5 @@
 import { loadConfig } from "@sveltejs/load-config";
+import path from "node:path";
 import e18e from "@e18e/eslint-plugin";
 import eslint from "@eslint/js";
 import stylistic from "@stylistic/eslint-plugin";
@@ -6,7 +7,6 @@ import prettierConfig from "eslint-config-prettier/flat";
 import svelte from "eslint-plugin-svelte";
 import { defineConfig, globalIgnores, includeIgnoreFile } from "eslint/config";
 import globals from "globals";
-import path from "node:path";
 import tseslint from "typescript-eslint";
 
 // TODO: remove that once there is a built-in solution somewhere within Svelte ESLint packages

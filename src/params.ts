@@ -6,7 +6,9 @@ const urlSchemeRegex = /^https?:\/\/?/;
 const githubDotCom = "github.com";
 type GitHubDotCom = typeof githubDotCom;
 type GitHubDotComWithMaybeScheme =
-	GitHubDotCom | `http://${GitHubDotCom}` | `https://${GitHubDotCom}`;
+	| GitHubDotCom
+	| `http://${GitHubDotCom}`
+	| `https://${GitHubDotCom}`;
 
 export const params = defineParams({
 	gh: (param): GitHubDotComWithMaybeScheme | undefined => {

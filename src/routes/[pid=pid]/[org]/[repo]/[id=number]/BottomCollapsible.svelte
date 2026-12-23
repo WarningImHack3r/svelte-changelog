@@ -2,8 +2,8 @@
 	import type { Snippet } from "svelte";
 	import type { ClassValue } from "svelte/elements";
 	import type { LucideIcon } from "@lucide/svelte";
-	import { cn } from "#lib/utils.ts";
 	import * as Accordion from "#lib/components/ui/accordion/index.ts";
+	import { cn } from "#lib/utils.ts";
 
 	type Props = {
 		icon?: LucideIcon;

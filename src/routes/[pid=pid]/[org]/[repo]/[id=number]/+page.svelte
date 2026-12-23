@@ -7,23 +7,23 @@
 	import { resolve } from "$app/paths";
 	import { navigating, page } from "$app/state";
 	import { ArrowUpRight, ChevronLeft, CircleAlert, Lock, Tag } from "@lucide/svelte";
-	import { pidFormatter } from "#lib/strings.ts";
-	import type { PID } from "#lib/types.ts";
-	import * as Alert from "#lib/components/ui/alert/index.ts";
-	import * as Avatar from "#lib/components/ui/avatar/index.ts";
-	import { Button } from "#lib/components/ui/button/index.ts";
-	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
 	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
 	import GHBadge from "#lib/components/GHBadge.svelte";
 	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
 	import TopBanner from "#lib/components/TopBanner.svelte";
+	import * as Alert from "#lib/components/ui/alert/index.ts";
+	import * as Avatar from "#lib/components/ui/avatar/index.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
+	import { pidFormatter } from "#lib/strings.ts";
+	import type { PID } from "#lib/types.ts";
 	import CollapsibleComments from "./CollapsibleComments.svelte";
 	import CollapsibleCommits from "./CollapsibleCommits.svelte";
 	import CollapsibleFiles from "./CollapsibleFiles.svelte";
 	import DetailsBody from "./DetailsBody.svelte";
+	import { dateTimeFormatter, externalEntityLink } from "./formatters";
 	import InfoBanner, { badgeText } from "./InfoBanner.svelte";
 	import LinkedEntitiesList from "./LinkedEntitiesList.svelte";
-	import { dateTimeFormatter, externalEntityLink } from "./formatters";
 
 	let { data } = $props();
 
@@ -153,17 +153,19 @@
 				>
 					<GHBadge
 						type={metadata.type}
-						status={info.state === "closed"
-							? "merged" in info
-								? info.merged
-									? "merged"
-									: "closed"
-								: "state_reason" in info && info.state_reason === "completed"
-									? "solved"
-									: "closed"
-							: "draft" in info && info.draft
-								? "draft"
-								: "open"}
+						status={
+							info.state === "closed"
+								? "merged" in info
+									? info.merged
+										? "merged"
+										: "closed"
+									: "state_reason" in info && info.state_reason === "completed"
+										? "solved"
+										: "closed"
+								: "draft" in info && info.draft
+									? "draft"
+									: "open"
+						}
 					/>
 				</Tooltip.Trigger>
 				<Tooltip.Content
@@ -252,9 +254,9 @@
 			<CollapsibleComments
 				itemId={info.id}
 				{comments}
-				chosenCommentUrl={"answer_html_url" in info
-					? (info.answer_html_url ?? undefined)
-					: undefined}
+				chosenCommentUrl={
+					"answer_html_url" in info ? (info.answer_html_url ?? undefined) : undefined
+				}
 				currentRepo={{
 					owner: metadata.org,
 					name: metadata.repo

@@ -137,7 +137,8 @@
 			<Dialog.Title>Date reset</Dialog.Title>
 			<Dialog.Description class="space-y-2">
 				<span class="block">
-					You've used the <pre class="inline-block">reset</pre>
+					You've used the
+					<pre class="inline-block">reset</pre>
 					query parameter. Do you really want to reset your last visit time for
 					<strong>
 						{applyAll ? "all visited" : "this"}
@@ -165,8 +166,8 @@
 						Reset using the current time
 					</Label>
 					<p class="text-sm text-muted-foreground">
-						Will reset to {dayFormatter.format(resetDate)} at {timeFormatter.format(currentDate)} instead
-						of {dayFormatter.format(resetDate)} at
+						Will reset to {dayFormatter.format(resetDate)} at
+						{timeFormatter.format(currentDate)} instead of {dayFormatter.format(resetDate)} at
 						{timeFormatter.format(new Date(0, 0, 0, 0, 0, 0, 0))}
 					</p>
 				</div>
