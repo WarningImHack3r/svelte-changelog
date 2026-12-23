@@ -19,9 +19,9 @@
 	import rehypeSanitize from "rehype-sanitize";
 	import Markdown, { type Plugin } from "svelte-exmarkdown";
 	import { gfmPlugin } from "svelte-exmarkdown/gfm";
-	import { siteRepo } from "#lib/properties.js";
-	import { stringifyError } from "#lib/strings.js";
-	import { cn } from "#lib/utils.js";
+	import { siteRepo } from "#lib/properties.ts";
+	import { stringifyError } from "#lib/strings.ts";
+	import { cn } from "#lib/utils.ts";
 	import AnimatedButton from "./AnimatedButton.svelte";
 
 	type MdSnippets = Omit<ComponentProps<typeof Markdown>, "md" | "plugins">;
@@ -61,7 +61,8 @@
 				caughtInBoundary: true,
 				boundaryLocation: "MarkdownRenderer",
 				md
-			})}
+			})
+		}
 	>
 		{#snippet failed(error, reset)}
 			{#if inline}
@@ -77,12 +78,13 @@
 					</span>
 					{#if hasMessageContent}
 						<pre
-							class="mt-2 mb-4 rounded-lg bg-neutral-800 px-3 py-2 whitespace-pre-line outline outline-neutral-600">{message}</pre>
+							class="mt-2 mb-4 rounded-lg bg-neutral-800 px-3 py-2 whitespace-pre-line outline outline-neutral-600"
+							>{message}</pre>
 					{/if}
 					<span>
 						It's now rendered with a minimal look to avoid further errors. Please
-						<a href="{siteRepo}/issues" target="_blank" rel="external">report this issue</a> if it's not
-						already known.
+						<a href="{siteRepo}/issues" target="_blank" rel="external">report this issue</a> if it's
+						not already known.
 					</span>
 					<AnimatedButton
 						variant="outline"

@@ -7,8 +7,9 @@ import PretendardSemibold from "@fontsource/pretendard/files/pretendard-latin-60
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 import { html } from "satori-html";
-import Thumbnail from "./Thumbnail.svelte";
+import type { RequestHandler } from "./$types";
 import { OG_HEIGHT, OG_WIDTH } from "./constants";
+import Thumbnail from "./Thumbnail.svelte";
 
 const sansFont = read(Pretendard).arrayBuffer();
 const sansFontSemibold = read(PretendardSemibold).arrayBuffer();
@@ -20,7 +21,7 @@ const displayFont = read(DMSerifDisplay).arrayBuffer();
  * - https://geoffrich.net/posts/svelte-social-image/
  * - https://github.com/sveltejs/svelte.dev/blob/497b6d5b2c67373a68833a22184cf409004e630d/apps/svelte.dev/src/routes/docs/%5Btopic%5D/%5B...path%5D/card.png/%2Bserver.ts
  */
-export async function GET({ url }) {
+export const GET: RequestHandler = async ({ url }) => {
 	const { head, body } = render(Thumbnail, {
 		props: {
 			eyebrow: url.searchParams.get("eyebrow") ?? undefined,
@@ -71,7 +72,7 @@ export async function GET({ url }) {
 	});
 	if (!dev) response.headers.append("Cache-Control", `max-age=${60 * 60 * 24 * 30}, immutable`);
 	return response;
-}
+};
 
 type VNode = ReturnType<typeof html>;
 

@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { VERSION } from "svelte/compiler";
 	import { VERSION as KIT_VERSION } from "@sveltejs/kit";
-	import { siteLang } from "#lib/properties.js";
+	import { siteLang } from "#lib/properties.ts";
 
 	const fullDateFormatter = new Intl.DateTimeFormat(siteLang, {
 		dateStyle: "full",
@@ -41,14 +41,14 @@
 	import remarkGemoji from "remark-gemoji";
 	import remarkGitHub from "remark-github";
 	import { tryParse } from "verkit";
-	import type { GitHubRelease } from "#lib/server/github-api.js";
-	import * as Accordion from "#lib/components/ui/accordion/index.js";
-	import { Badge } from "#lib/components/ui/badge/index.js";
-	import * as Tooltip from "#lib/components/ui/tooltip/index.js";
 	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
 	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
 	import Reactions from "#lib/components/Reactions.svelte";
 	import ListElementRenderer from "#lib/components/renderers/ListElementRenderer.svelte";
+	import * as Accordion from "#lib/components/ui/accordion/index.ts";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
+	import type { GitHubRelease } from "#lib/server/github-api.ts";
 
 	type Props = {
 		index?: number;
@@ -359,13 +359,15 @@
 <Accordion.Item
 	id={release.cleanVersion}
 	value={`${release.id}`}
-	style={isLikelySecurityFix
-		? "--dark-destructive-bg: color-mix(in oklab, var(--color-destructive) 25%, var(--color-background))"
-		: undefined}
+	style={
+		isLikelySecurityFix
+			? "--dark-destructive-bg: color-mix(in oklab, var(--color-destructive) 25%, var(--color-background))"
+			: undefined
+	}
 	class={[
 		"scroll-mt-20 rounded-md border-b-0 bg-background shadow-lg outline outline-transparent transition-colors duration-300 *:data-accordion-content:rounded-b-md *:data-accordion-content:bg-accent/30 data-[state=open]:outline-muted-foreground/20",
 		{
-			"border border-primary": isMajorRelease && index < 3,
+			"border border-primary last:border-b": isMajorRelease && index < 3,
 			"ring ring-primary": page.url.hash && page.url.hash === `#${release.cleanVersion}`,
 			"relative mb-2.5 ring-3 ring-destructive before:absolute before:-top-14 before:left-1/2 before:-z-10 before:w-[98%] before:-translate-x-1/2 before:rounded-t-lg before:border-2 before:border-destructive before:bg-(--dark-destructive-bg) before:px-2 before:pb-1.5 before:text-center before:content-['This_release_likely_contains_security_fixes._Upgrade_as_soon_as_possible!'] sm:before:-top-7.5":
 				isLikelySecurityFix,
@@ -404,7 +406,8 @@
 													document.body.scrollHeight - node.getBoundingClientRect().top - 12,
 												duration: 5_000,
 												colors: ["orange", "white"]
-											}))(node)}
+											}))(node)
+										}
 									></div>
 								{/if}
 							</Tooltip.Trigger>

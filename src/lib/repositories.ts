@@ -1,5 +1,5 @@
-import { uniq } from "#lib/array.js";
-import type { Category, Entries, Prettify, RepoEntry, RepoInfo, WithRequired } from "#lib/types.js";
+import { uniq } from "#lib/array.ts";
+import type { Category, Entries, Prettify, RepoEntry, RepoInfo, WithRequired } from "#lib/types.ts";
 
 const vPrefixRegex = /^v/;
 const containsAtRegex = /@\d/;

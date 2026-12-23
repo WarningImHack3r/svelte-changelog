@@ -4,16 +4,16 @@
 	import { page } from "$app/state";
 	import { ChevronRight, Pin } from "@lucide/svelte";
 	import { PersistedState } from "runed";
-	import { getUnvisitedReleases, isPackageNew } from "#lib/badges.js";
-	import { type PackageSettings, expandStates, releasesTypes } from "#lib/types.js";
-	import { cn } from "#lib/utils.js";
-	import { Badge } from "#lib/components/ui/badge/index.js";
-	import * as Card from "#lib/components/ui/card/index.js";
-	import { Checkbox } from "#lib/components/ui/checkbox/index.js";
-	import { Label } from "#lib/components/ui/label/index.js";
-	import { Separator } from "#lib/components/ui/separator/index.js";
-	import { Toggle } from "#lib/components/ui/toggle/index.js";
-	import * as ToggleGroup from "#lib/components/ui/toggle-group/index.js";
+	import { getUnvisitedReleases, isPackageNew } from "#lib/badges.ts";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
+	import { Label } from "#lib/components/ui/label/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import * as ToggleGroup from "#lib/components/ui/toggle-group/index.ts";
+	import { Toggle } from "#lib/components/ui/toggle/index.ts";
+	import { type PackageSettings, expandStates, releasesTypes } from "#lib/types.ts";
+	import { cn } from "#lib/utils.ts";
 	import { getDisplayablePackages } from "../../packages.remote";
 	import { getRouteReleases } from "../../releases.remote";
 
@@ -98,11 +98,13 @@
 							<!-- Categories with multiple sub-items -->
 							<svelte:element
 								this={isCategoryActive ? "h3" : "a"}
-								href={isCategoryActive
-									? undefined
-									: resolve("/package/[...package]", {
-											package: category.slug
-										})}
+								href={
+									isCategoryActive
+										? undefined
+										: resolve("/package/[...package]", {
+												package: category.slug
+											})
+								}
 								class={[
 									"text-xl font-bold text-primary underline-offset-4",
 									{
@@ -120,9 +122,9 @@
 									{let linkedBadgeData = $derived(await getRouteReleases(pkg.name))}
 									<li class="group inline-flex w-full gap-1">
 										<Toggle
-											aria-label={pinnedROProxy.has(pkg.name)
-												? `Unpin ${pkg.name}`
-												: `Pin ${pkg.name}`}
+											aria-label={
+												pinnedROProxy.has(pkg.name) ? `Unpin ${pkg.name}` : `Pin ${pkg.name}`
+											}
 											size="sm"
 											pressed={pinnedROProxy.has(pkg.name)}
 											class="me-0.5 h-auto min-w-0 shrink-0 px-0 hover:bg-inherit hover:text-inherit hover:opacity-100 data-[state=off]:opacity-20 data-[state=off]:group-hover:opacity-50 data-[state=on]:*:fill-amber-500 data-[state=on]:*:stroke-amber-500 hover:data-[state=on]:*:fill-amber-500/30"

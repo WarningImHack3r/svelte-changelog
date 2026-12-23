@@ -1,18 +1,19 @@
 import { WEBHOOKS_REPLICATOR_TOKEN } from "$app/env/private";
-import { ddebug, derror, dlog } from "#lib/logging.js";
-import { invalidateTag, waitUntil } from "#lib/server/cache.js";
-import { githubCache } from "#lib/server/github-api.js";
-import { discoverer } from "#lib/server/package-discoverer.js";
+import { ddebug, derror, dlog } from "#lib/logging.ts";
+import { invalidateTag, waitUntil } from "#lib/server/cache.ts";
+import { githubCache } from "#lib/server/github-api.ts";
+import { discoverer } from "#lib/server/package-discoverer.ts";
+import type { RequestHandler } from "./$types";
 import type { ReplicatorEvent } from "./types";
 
-export async function GET() {
+export const GET: RequestHandler = async () => {
 	const discovered = await discoverer.getOrDiscover();
 	const packages = discovered
 		.flatMap(({ packages }) => packages)
 		.filter(({ isNpmPackage }) => isNpmPackage)
 		.map(({ name }) => name);
 	return Response.json([...new Set(packages)]);
-}
+};
 
 /**
  * A list of durations to invalidate the packages' tag after
@@ -64,7 +65,7 @@ async function invalidateSequentially(tag: string, delays: number[], signal?: Ab
 
 let controller: AbortController | null = null;
 
-export async function POST({ request }) {
+export const POST: RequestHandler = async ({ request }) => {
 	// auth
 	const auth = request.headers.get("authorization");
 	if (!auth) return new Response(undefined, { status: 401 });
@@ -128,4 +129,4 @@ export async function POST({ request }) {
 	);
 
 	return new Response();
-}
+};

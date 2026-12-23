@@ -1,7 +1,8 @@
 import { definePageMetaTags } from "svelte-meta-tags";
+import type { PageLoad } from "./$types";
 
-export function load({ url }) {
-	return definePageMetaTags({
+export const load: PageLoad = ({ url }) =>
+	definePageMetaTags({
 		title: "All Packages",
 		openGraph: {
 			images: [
@@ -18,4 +19,3 @@ export function load({ url }) {
 			cardType: "summary_large_image"
 		}
 	});
-}

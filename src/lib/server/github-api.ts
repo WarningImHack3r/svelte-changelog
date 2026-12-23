@@ -22,11 +22,11 @@ import type {
 } from "@octokit/graphql-schema";
 import { App, Octokit } from "octokit";
 import { type RedisClientType, type RedisJSON, createClient } from "redis";
-import parseChangelog from "#lib/changelog-parser.js";
-import { ddebug, derror } from "#lib/logging.js";
-import type { Repository } from "#lib/repositories.js";
-import { stringifyError } from "#lib/strings.js";
-import type { Issues, JSONCompatible, PID, Pulls } from "#lib/types.js";
+import parseChangelog from "#lib/changelog-parser.ts";
+import { ddebug, derror } from "#lib/logging.ts";
+import type { Repository } from "#lib/repositories.ts";
+import { stringifyError } from "#lib/strings.ts";
+import type { Issues, JSONCompatible, PID, Pulls } from "#lib/types.ts";
 import {
 	commit,
 	createOctokitResponse,
@@ -60,7 +60,14 @@ type KeyArg = string | number | boolean;
 type OwnerKeyType = "members";
 
 type RepoKeyType =
-	"releases" | "descriptions" | "issue" | "issues" | "pr" | "prs" | "discussion" | "discussions";
+	| "releases"
+	| "descriptions"
+	| "issue"
+	| "issues"
+	| "pr"
+	| "prs"
+	| "discussion"
+	| "discussions";
 
 export type ItemDetails = {
 	comments: Awaited<ReturnType<Issues["listComments"]>>["data"];

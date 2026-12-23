@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import { siteLang } from "#lib/properties.js";
+	import { siteLang } from "#lib/properties.ts";
 
 	const dateTimeFormatter = new Intl.DateTimeFormat(siteLang, {
 		dateStyle: "medium",
@@ -25,11 +25,11 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
 	import { page } from "$app/state";
-	import { Button, buttonVariants } from "#lib/components/ui/button/index.js";
-	import { Checkbox } from "#lib/components/ui/checkbox/index.js";
-	import * as Dialog from "#lib/components/ui/dialog/index.js";
-	import { Label } from "#lib/components/ui/label/index.js";
-	import { local } from "#lib/storage.js";
+	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
+	import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import { Label } from "#lib/components/ui/label/index.ts";
+	import { local } from "#lib/storage.ts";
 	import { getDisplayablePackages } from "../../packages.remote";
 	import { getRouteReleases } from "../../releases.remote";
 
@@ -133,7 +133,8 @@
 			<Dialog.Title>Date reset</Dialog.Title>
 			<Dialog.Description class="space-y-2">
 				<span class="block">
-					You've used the <pre class="inline-block">reset</pre>
+					You've used the
+					<pre class="inline-block">reset</pre>
 					query parameter. Do you really want to reset your last visit time for
 					<strong>
 						{applyAll ? "all visited" : "this"}
@@ -161,8 +162,8 @@
 						Reset using the current time
 					</Label>
 					<p class="text-sm text-muted-foreground">
-						Will reset to {dayFormatter.format(resetDate)} at {timeFormatter.format(currentDate)} instead
-						of {dayFormatter.format(resetDate)} at
+						Will reset to {dayFormatter.format(resetDate)} at
+						{timeFormatter.format(currentDate)} instead of {dayFormatter.format(resetDate)} at
 						{timeFormatter.format(new Date(0, 0, 0, 0, 0, 0, 0))}
 					</p>
 				</div>

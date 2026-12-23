@@ -1,7 +1,8 @@
 import { error } from "@sveltejs/kit";
 import { resolve } from "$app/paths";
+import type { PageServerLoad } from "./$types";
 
-export function load({ params }) {
+export const load: PageServerLoad = ({ params }) =>
 	error(400, "Unable to visit releases directly", {
 		description: "The desired package (and version) are needed to proceed.",
 		links: [
@@ -15,4 +16,3 @@ export function load({ params }) {
 			}
 		]
 	});
-}

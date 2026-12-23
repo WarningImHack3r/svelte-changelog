@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { siteName } from "#lib/properties.js";
+	import { siteName } from "#lib/properties.ts";
 
 	type Props = {
 		eyebrow?: string;

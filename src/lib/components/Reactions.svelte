@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { ClassValue } from "svelte/elements";
 	import { toast } from "svelte-sonner";
-	import type { GitHubRelease } from "#lib/server/github-api.js";
-	import type { Entries, JSONCompatible } from "#lib/types.js";
-	import { Badge } from "#lib/components/ui/badge/index.js";
 	import ReactionToast from "#lib/components/ReactionToast.svelte";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import type { GitHubRelease } from "#lib/server/github-api.ts";
+	import type { Entries, JSONCompatible } from "#lib/types.ts";
 
 	type Props = {
 		reactions?: JSONCompatible<GitHubRelease["reactions"]> | undefined;
@@ -55,7 +55,8 @@
 				onclick={() =>
 					toast(ReactionToast, {
 						componentProps: { href: reactionItemUrl }
-					})}
+					})
+				}
 			>
 				<span>{reactionsEmojis[key]}</span>
 				<span>{value}</span>

@@ -1,9 +1,9 @@
 import { error } from "@sveltejs/kit";
 import { getRequestEvent, query } from "$app/server";
 import * as v from "valibot";
-import { siteName } from "#lib/properties.js";
-import { discoverer } from "#lib/server/package-discoverer.js";
-import { ALL_SLUG } from "#lib/types.js";
+import { siteName } from "#lib/properties.ts";
+import { discoverer } from "#lib/server/package-discoverer.ts";
+import { ALL_SLUG } from "#lib/types.ts";
 import { getPackageReleases, getPackagesReleases } from "./releases";
 
 export const getRouteReleases = query(v.optional(v.string()), async slugPackage => {
@@ -13,7 +13,11 @@ export const getRouteReleases = query(v.optional(v.string()), async slugPackage 
 	const categorizedPackages = await discoverer.getOrDiscoverCategorized();
 
 	// 1.5. Return a set for all the packages
-	if (slugPackage.localeCompare(ALL_SLUG, undefined, { sensitivity: "base" }) === 0) {
+	if (
+		slugPackage.localeCompare(ALL_SLUG, undefined, {
+			sensitivity: "base"
+		}) === 0
+	) {
 		return {
 			currentPackage: {
 				category: {
@@ -34,7 +38,11 @@ export const getRouteReleases = query(v.optional(v.string()), async slugPackage 
 	// 1.625. Return a set for categories
 	for (const { category, packages } of categorizedPackages) {
 		if (packages.length < 2) continue; // categories with 1 package are not visitable
-		if (slugPackage.localeCompare(category.slug, undefined, { sensitivity: "base" }) === 0) {
+		if (
+			slugPackage.localeCompare(category.slug, undefined, {
+				sensitivity: "base"
+			}) === 0
+		) {
 			return {
 				currentPackage: {
 					category,
@@ -60,7 +68,9 @@ export const getRouteReleases = query(v.optional(v.string()), async slugPackage 
 		.map(({ pkg }) => pkg.name);
 	const exists = knownPackages.some(
 		knownPackage =>
-			knownPackage.localeCompare(slugPackage, undefined, { sensitivity: "base" }) === 0
+			knownPackage.localeCompare(slugPackage, undefined, {
+				sensitivity: "base"
+			}) === 0
 	);
 	if (!exists) error(404, `Unknown package "${slugPackage}"`);
 

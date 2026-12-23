@@ -2,9 +2,9 @@
 	import { onNavigate } from "$app/navigation";
 	import { resolve } from "$app/paths";
 	import { Menu } from "@lucide/svelte";
-	import { uniqueRepos } from "#lib/repositories.js";
-	import * as Sheet from "#lib/components/ui/sheet/index.js";
 	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
+	import * as Sheet from "#lib/components/ui/sheet/index.ts";
+	import { uniqueRepos } from "#lib/repositories.ts";
 	import RepoSidePanel from "./RepoSidePanel.svelte";
 
 	let { params, children } = $props();

@@ -1,10 +1,11 @@
+import type { Handle, HandleServerError } from "@sveltejs/kit/hooks";
 import { context, isSpanContextValid, trace } from "@opentelemetry/api";
 import { enrichCurrentSpan } from "posthog-node/otel";
-import { dfatal } from "#lib/logging.js";
-import { client } from "#lib/server/posthog.js";
-import { stringifyError } from "#lib/strings.js";
+import { dfatal } from "#lib/logging.ts";
+import { client } from "#lib/server/posthog.ts";
+import { stringifyError } from "#lib/strings.ts";
 
-export async function handleError({ kind, error, event }) {
+export const handleError: HandleServerError = async ({ kind, error, event }) => {
 	if (kind === "app" || kind === "framework") return;
 	const stringified = stringifyError(error);
 	dfatal(`[SERVER] ${stringified}`);
@@ -13,7 +14,7 @@ export async function handleError({ kind, error, event }) {
 		properties: event.locals.posthogError?.properties
 	});
 	await client?.flush();
-}
+};
 
 const POSTHOG_PATHNAME_PREFIX = "/ingest";
 const POSTHOG_PATHNAME_PREFIX_REGEX = new RegExp(`^${POSTHOG_PATHNAME_PREFIX}`);
@@ -28,7 +29,7 @@ function tracingId(value: string | null | undefined) {
 	);
 }
 
-export async function handle({ event, resolve }) {
+export const handle: Handle = async ({ event, resolve }) => {
 	/**
 	 * Reverse proxy for PostHog
 	 * Source: https://posthog.com/docs/advanced/proxy/sveltekit#create-the-server-hook
@@ -115,4 +116,4 @@ export async function handle({ event, resolve }) {
 	}
 
 	return await resolve(event);
-}
+};

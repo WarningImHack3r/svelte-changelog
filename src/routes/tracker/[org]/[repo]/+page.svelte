@@ -2,14 +2,14 @@
 	import { resolve } from "$app/paths";
 	import { Image, Info, LoaderCircle, TriangleAlert } from "@lucide/svelte";
 	import remarkGitHub from "remark-github";
-	import { buttonVariants } from "#lib/components/ui/button/index.js";
-	import * as Dialog from "#lib/components/ui/dialog/index.js";
-	import { Separator } from "#lib/components/ui/separator/index.js";
-	import * as Tooltip from "#lib/components/ui/tooltip/index.js";
 	import { animatedClasses } from "#lib/components/AnimatedButton.svelte";
 	import GHBadge from "#lib/components/GHBadge.svelte";
 	import MarkdownRenderer, { Transparent } from "#lib/components/MarkdownRenderer.svelte";
-	import { siteLang } from "#lib/properties.js";
+	import { buttonVariants } from "#lib/components/ui/button/index.ts";
+	import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
+	import { siteLang } from "#lib/properties.ts";
 
 	let { data, params } = $props();
 
@@ -94,7 +94,7 @@
 	</div>
 {/snippet}
 
-<!-- prettier-ignore -->
+<!-- oxfmt-ignore -->
 {#snippet listItem(item: Item, link: string)}
 	{let lastUpdate = $derived(new Date(item.updated_at))}
 	{let createdAt = $derived(new Date(item.created_at))}
@@ -227,7 +227,8 @@
 					authored by the org's members since last year.
 				</p>
 				<p>
-					For PRs, an additional filtering is performed to <em>not</em> pick any PR that fixes any issue.
+					For PRs, an additional filtering is performed to <em>not</em> pick any PR that fixes any
+					issue.
 				</p>
 				<p>Then, all of this is sorted by update date, and... that's it!</p>
 				<p>

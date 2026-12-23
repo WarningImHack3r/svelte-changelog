@@ -35,26 +35,26 @@
 	} from "mode-watcher";
 	import { activeElement, PersistedState, PressedKeys } from "runed";
 	import { MetaTags, deepMerge } from "svelte-meta-tags";
-	import { news } from "#lib/news/news.json";
-	import { authorVCSProfile, authorVCSUsername, siteName, siteRepo } from "#lib/properties.js";
-	import type { Entries } from "#lib/types.js";
-	import { cn } from "#lib/utils.js";
-	import * as Alert from "#lib/components/ui/alert/index.js";
-	import { Button, buttonVariants } from "#lib/components/ui/button/index.js";
-	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
-	import { Separator } from "#lib/components/ui/separator/index.js";
-	import * as Sheet from "#lib/components/ui/sheet/index.js";
-	import { Toaster } from "#lib/components/ui/sonner/index.js";
-	import { Toggle } from "#lib/components/ui/toggle/index.js";
-	import * as Tooltip from "#lib/components/ui/tooltip/index.js";
 	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
 	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
 	import ScreenSize from "#lib/components/ScreenSize.svelte";
 	import Snowflakes from "#lib/components/Snowflakes.svelte";
+	import * as Alert from "#lib/components/ui/alert/index.ts";
+	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import * as Sheet from "#lib/components/ui/sheet/index.ts";
+	import { Toaster } from "#lib/components/ui/sonner/index.ts";
+	import { Toggle } from "#lib/components/ui/toggle/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
+	import { derror } from "#lib/logging.ts";
+	import { news } from "#lib/news/news.json";
+	import { authorVCSProfile, authorVCSUsername, siteName, siteRepo } from "#lib/properties.ts";
+	import { waitFor } from "#lib/reactivity.svelte.ts";
+	import { local } from "#lib/storage.ts";
+	import type { Entries } from "#lib/types.ts";
+	import { cn } from "#lib/utils.ts";
 	import DesktopNavigation from "./DesktopNavigation.svelte";
-	import { derror } from "#lib/logging.js";
-	import { waitFor } from "#lib/reactivity.svelte.js";
-	import { local } from "#lib/storage.js";
 
 	let { data, children } = $props();
 
@@ -386,7 +386,9 @@
 							<DropdownMenu.Label>Theme</DropdownMenu.Label>
 							<DropdownMenu.Separator />
 							<DropdownMenu.RadioGroup bind:value={theme}>
-								{#each Object.entries(themes) as Entries<typeof themes> as [mode, availableTheme] (mode)}
+								{#each
+									Object.entries(themes) as Entries<typeof themes> as [mode, availableTheme] (mode)
+								}
 									<DropdownMenu.RadioItem
 										class="cursor-pointer data-disabled:opacity-75"
 										value={mode}
@@ -395,7 +397,8 @@
 											waitFor(() => themeSwitcherFullyClosed, true).then(() => {
 												if (mode === "system") resetMode();
 												else setMode(mode);
-											})}
+											})
+										}
 									>
 										<availableTheme.icon class="mr-2 size-4" />
 										<span>{availableTheme.label}</span>
@@ -468,7 +471,8 @@
 <footer class="mt-auto w-full border-t bg-background">
 	<div class="mx-auto flex h-12 w-full items-center px-8">
 		<p class="text-sm text-muted-foreground">
-			Built by <a
+			Built by
+			<a
 				href={authorVCSProfile}
 				target="_blank"
 				rel="external"

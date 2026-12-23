@@ -1,7 +1,8 @@
 import { definePageMetaTags } from "svelte-meta-tags";
 import { getRouteReleases } from "../../releases.remote";
+import type { PageLoad } from "./$types";
 
-export async function load({ url, params: { package: slugPackage } }) {
+export const load: PageLoad = async ({ url, params: { package: slugPackage } }) => {
 	const { currentPackage } = await getRouteReleases(slugPackage);
 	return definePageMetaTags({
 		title: currentPackage.pkg.name,
@@ -31,4 +32,4 @@ export async function load({ url, params: { package: slugPackage } }) {
 			cardType: "summary_large_image"
 		}
 	});
-}
+};

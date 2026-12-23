@@ -1,12 +1,14 @@
 import { defineParams } from "@sveltejs/kit/params";
 import * as v from "valibot";
-import type { PID } from "#lib/types.js";
+import type { PID } from "#lib/types.ts";
 
 const urlSchemeRegex = /^https?:\/\/?/;
 const githubDotCom = "github.com";
 type GitHubDotCom = typeof githubDotCom;
 type GitHubDotComWithMaybeScheme =
-	GitHubDotCom | `http://${GitHubDotCom}` | `https://${GitHubDotCom}`;
+	| GitHubDotCom
+	| `http://${GitHubDotCom}`
+	| `https://${GitHubDotCom}`;
 
 export const params = defineParams({
 	gh: (param): GitHubDotComWithMaybeScheme | undefined => {

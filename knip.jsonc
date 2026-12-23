@@ -1,4 +1,4 @@
-// Note: knip is not installed in this project, it has to be run from time to time through `pnpx knip@latest`
+// Note: knip is not installed in this project, it has to be run from time to time through `pnx knip@latest`
 {
 	"$schema": "https://unpkg.com/knip@6/schema.json",
 	"sveltekit": {
@@ -13,5 +13,5 @@
 		"src/lib/server/package-discoverer.ts",
 		"src/**/syntax-highlighting.ts"
 	],
-	"ignoreDependencies": ["@types/eslint-config-prettier", "tslib"]
+	"ignoreDependencies": ["tslib"]
 }

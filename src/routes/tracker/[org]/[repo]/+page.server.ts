@@ -1,8 +1,9 @@
 import { error } from "@sveltejs/kit";
 import { resolve } from "$app/paths";
-import { siteName } from "#lib/properties.js";
-import { uniqueRepos } from "#lib/repositories.js";
-import { FULL_DETAILS_TTL, githubCache } from "#lib/server/github-api.js";
+import { siteName } from "#lib/properties.ts";
+import { uniqueRepos } from "#lib/repositories.ts";
+import { FULL_DETAILS_TTL, githubCache } from "#lib/server/github-api.ts";
+import type { PageServerLoad } from "./$types";
 
 // source: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword
 const closingKeywords = [
@@ -17,7 +18,7 @@ const closingKeywords = [
 	"resolved"
 ];
 
-export async function load({ params, setHeaders }) {
+export const load: PageServerLoad = async ({ params, setHeaders }) => {
 	setHeaders({
 		"Cache-Control": `public, max-age=${2 * 60}, s-maxage=${FULL_DETAILS_TTL}, stale-while-revalidate=${FULL_DETAILS_TTL / 2}`
 	});
@@ -101,4 +102,4 @@ export async function load({ params, setHeaders }) {
 			)
 			.catch(() => "Discussions are not available for this repo")
 	};
-}
+};

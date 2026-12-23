@@ -1,9 +1,10 @@
 import { error } from "@sveltejs/kit";
 import { resolve } from "$app/paths";
-import { siteName } from "#lib/properties.js";
-import { pidFormatter } from "#lib/strings.js";
+import { siteName } from "#lib/properties.ts";
+import { pidFormatter } from "#lib/strings.ts";
+import type { PageServerLoad } from "./$types";
 
-export function load({ params: { org, repo, pid } }) {
+export const load: PageServerLoad = ({ params: { org, repo, pid } }) => {
 	const element = pidFormatter.toHumanReadable(pid).toLowerCase();
 	error(400, `Unable to determine the ${element} to visit`, {
 		description: `Please specify the exact ${element} link to display in ${siteName}.`,
@@ -18,4 +19,4 @@ export function load({ params: { org, repo, pid } }) {
 			}
 		]
 	});
-}
+};

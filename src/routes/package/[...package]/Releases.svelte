@@ -8,11 +8,11 @@
 	import { ChevronUp, CircleAlert, CircleQuestionMark, Info } from "@lucide/svelte";
 	import { PersistedState } from "runed";
 	import { compare, compareReversed, tryParse } from "verkit";
+	import TopBanner from "#lib/components/TopBanner.svelte";
 	import * as Accordion from "#lib/components/ui/accordion/index.js";
 	import { Button } from "#lib/components/ui/button/index.js";
 	import { Separator } from "#lib/components/ui/separator/index.js";
 	import * as Tooltip from "#lib/components/ui/tooltip/index.js";
-	import TopBanner from "#lib/components/TopBanner.svelte";
 	import { groupBy } from "#lib/polyfills.js";
 	import { ALL_SLUG } from "#lib/types.js";
 	import { getRouteReleases } from "../../releases.remote";
@@ -270,7 +270,9 @@
 		<div class="mt-8">
 			<p class="font-display text-2xl font-semibold">Nothing to show here!</p>
 			<p class="text-lg tracking-tight">
-				{#if packageSettings.current.releasesType !== "all" || !packageSettings.current.showPrereleases}
+				{#if
+					packageSettings.current.releasesType !== "all" || !packageSettings.current.showPrereleases
+				}
 					Try adjusting your visibility settings in the sidebar.
 				{:else}
 					If there was content, it would be here. Probably.

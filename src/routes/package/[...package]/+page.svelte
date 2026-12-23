@@ -6,16 +6,16 @@
 	import { navigating, page } from "$app/state";
 	import { LoaderCircle, Menu } from "@lucide/svelte";
 	import { getMinor, getPatch } from "verkit";
-	import * as Sheet from "#lib/components/ui/sheet/index.js";
-	import { Skeleton } from "#lib/components/ui/skeleton/index.js";
 	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
-	import { local } from "#lib/storage.js";
+	import * as Sheet from "#lib/components/ui/sheet/index.ts";
+	import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+	import { local } from "#lib/storage.ts";
 	import { getRouteReleases } from "../../releases.remote";
 	import { getPackageSettings } from "../settings.svelte";
-	import { computeSearchParams } from "./search-params";
 	import Header from "./Header.svelte";
-	import ResetDialog from "./ResetDialog.svelte";
 	import Releases from "./Releases.svelte";
+	import ResetDialog from "./ResetDialog.svelte";
+	import { computeSearchParams } from "./search-params";
 	import SidePanel from "./SidePanel.svelte";
 
 	const { resetDate } = computeSearchParams(new URL(page.url.href));
