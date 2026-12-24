@@ -113,7 +113,9 @@
 			inline
 			class="prose-xl text-2xl text-foreground group-hover:underline xs:prose-2xl xs:text-3xl"
 		/>
-		<span class="ml-1 font-light text-muted-foreground group-hover:underline">#{info.number}</span>
+		<span class="ml-1 font-light text-muted-foreground group-hover:underline">
+			{metadata.org}/{metadata.repo}#{info.number}
+		</span>
 	</a>
 </h2>
 
