@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { flip } from "svelte/animate";
 	import type { ClassValue } from "svelte/elements";
 	import { resolve } from "$app/paths";
 	import { page } from "$app/state";
@@ -149,7 +150,7 @@
 								<!-- Sub-items -->
 								{#each sortedPackages as { pkg } (pkg.name)}
 									{let linkedBadgeData = $derived(getBadgeDataFromRecord(otherReleases, pkg.name))}
-									<li class="group inline-flex w-full gap-1">
+									<li class="group inline-flex w-full gap-1" animate:flip={{ duration: 150 }}>
 										<Toggle
 											aria-label={
 												pinnedROProxy.has(pkg.name) ? `Unpin ${pkg.name}` : `Pin ${pkg.name}`

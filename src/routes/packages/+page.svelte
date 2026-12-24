@@ -1,10 +1,10 @@
 <script lang="ts">
+	import { flip } from "svelte/animate";
 	import { resolve } from "$app/paths";
 	import { ChevronRight, Pin } from "@lucide/svelte";
 	import { PersistedState } from "runed";
 	import { getBadgeDataFromRecord, getUnvisitedReleases, isPackageNew } from "#lib/badges.ts";
 	import { Badge } from "#lib/components/ui/badge/index.ts";
-	import { Separator } from "#lib/components/ui/separator/index.ts";
 	import { Toggle } from "#lib/components/ui/toggle/index.ts";
 
 	let { data } = $props();
@@ -56,13 +56,13 @@
 				{/if}
 			</svelte:element>
 			<ul class="mt-2">
-				{#each sortedPackages as { repoOwner, repoName, pkg }, index (pkg.name)}
+				{#each sortedPackages as { repoOwner, repoName, pkg } (pkg.name)}
 					{let viewTransitionName = $derived(pkg.name.replace(/[@/-]/g, ""))}
 					{let linkedBadgeData = $derived(getBadgeDataFromRecord(data.allReleases, pkg.name))}
-					{#if index > 0}
-						<Separator class="mx-auto my-1 w-[95%]" />
-					{/if}
-					<li>
+					<li
+						class="not-last:mb-1 not-last:border-b not-last:pb-1"
+						animate:flip={{ duration: 200 }}
+					>
 						<a
 							href={resolve("/package/[...package]", {
 								package: pkg.name
