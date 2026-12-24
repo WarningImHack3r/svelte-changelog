@@ -33,7 +33,7 @@
 		toggleMode as mwToggleMode,
 		userPrefersMode
 	} from "mode-watcher";
-	import { activeElement, PersistedState, PressedKeys } from "runed";
+	import { activeElement, IsDocumentVisible, PersistedState, PressedKeys } from "runed";
 	import { MetaTags, deepMerge } from "svelte-meta-tags";
 	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
 	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
@@ -216,6 +216,7 @@
 	let isSnowTime = $derived(currentDate >= beginningDate && currentDate <= endingDate);
 	let isSnowEnabled = new PersistedState("snowlover", true);
 	let reduceMotion = new MediaQuery("prefers-reduced-motion: reduce");
+	let documentVisible = new IsDocumentVisible();
 
 	$effect(() => {
 		// News
@@ -233,7 +234,7 @@
 <ModeWatcher />
 {#if isSnowTime}
 	<Snowflakes
-		enabled={isSnowEnabled.current && !reduceMotion.current}
+		enabled={isSnowEnabled.current && documentVisible.current && !reduceMotion.current}
 		class="pointer-events-none fixed inset-0 -z-10 h-screen w-screen"
 	/>
 {/if}
