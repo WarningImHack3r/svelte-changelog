@@ -215,7 +215,10 @@
 				owner: metadata.org,
 				name: metadata.repo
 			}}
-			renderSlug={metadata.type === "discussions"}
+			renderSlug={element =>
+				metadata.type === "discussions" ||
+				(metadata.type === "pull" && ["h1", "h2"].includes(element))
+			}
 			reactions={"reactions" in info ? info.reactions : undefined}
 			reactionItemUrl={info.html_url}
 			class="bg-muted/30 p-4"
