@@ -157,7 +157,10 @@
 											}
 											size="sm"
 											pressed={pinnedROProxy.has(pkg.name)}
-											class="me-0.5 h-auto min-w-0 shrink-0 px-0 hover:bg-inherit hover:text-inherit hover:opacity-100 data-[state=off]:opacity-20 data-[state=off]:group-hover:opacity-50 data-[state=on]:*:fill-amber-500 data-[state=on]:*:stroke-amber-500 hover:data-[state=on]:*:fill-amber-500/30"
+											class={[
+												"me-0.5 h-auto min-w-0 shrink-0 px-0 hover:bg-inherit data-[state=off]:opacity-20 data-[state=off]:group-hover:opacity-50 data-[state=on]:*:fill-amber-500 data-[state=on]:*:stroke-amber-500 hover:text-inherit hover:opacity-100 hover:data-[state=on]:*:fill-amber-500/30",
+												headless && "data-[state=on]:bg-inherit"
+											]}
 											onPressedChange={pressed => {
 												if (pressed) {
 													if (!pinnedROProxy.has(pkg.name)) pinnedPackages.current.push(pkg.name);
