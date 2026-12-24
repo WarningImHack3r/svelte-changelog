@@ -331,7 +331,7 @@
 			<div class="flex flex-1 items-center justify-end gap-2 sm:gap-4">
 				<nav class="flex items-center gap-1">
 					{#if isSnowTime}
-						<Tooltip.Provider disabled={!reduceMotion.current}>
+						<Tooltip.Provider>
 							<Tooltip.Root delayDuration={300}>
 								<Tooltip.Trigger>
 									{#snippet child({ props })}
@@ -352,8 +352,14 @@
 									class="border bg-popover text-popover-foreground"
 									arrowClasses="bg-popover border-b border-r"
 								>
-									You can't control the snow as you prefer reduced motion. As a result, snow is
-									disabled.
+									{#if reduceMotion.current}
+										You can't {isSnowEnabled.current ? "see" : "enable"} the snow as you prefer
+										reduced motion.
+									{:else}
+										{isSnowEnabled.current ? "Disable" : "Enable"} snow{isSnowEnabled.current
+											? " :("
+											: "!"}
+									{/if}
 								</Tooltip.Content>
 							</Tooltip.Root>
 						</Tooltip.Provider>
