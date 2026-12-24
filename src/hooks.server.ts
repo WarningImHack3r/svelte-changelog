@@ -11,10 +11,7 @@ export const handleError: HandleServerError = async ({ kind, error, event }) => 
 	dfatal(`[SERVER] ${stringified}`);
 	client?.captureException(error instanceof Error ? error : new Error(stringified), {
 		distinctId: event.locals.posthogError?.distinctId,
-		properties: event.locals.posthogError?.properties ?? {
-			...event,
-			posthogError: false
-		}
+		properties: { ...event.locals.posthogError?.properties, ...event }
 	});
 	await client?.flush();
 };
