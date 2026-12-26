@@ -148,7 +148,7 @@
 					owner: currentPackage.repoOwner,
 					name: currentPackage.repoName
 				}}
-				class="my-8 *:w-fit *:max-w-5/6"
+				class="my-8"
 			/>
 
 			<Sheet.Root bind:open>
