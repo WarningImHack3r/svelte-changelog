@@ -59,7 +59,7 @@
 
 	// Description check
 	$effect(() => {
-		if (packageInfo.description) return;
+		if (packageInfo.description || packageInfo.deprecated) return;
 		posthog.captureException(new Error("Empty package description"), {
 			package: untrack(() => packageInfo.name)
 		});
