@@ -65,6 +65,7 @@ type Recurse<T, K extends string> = [K] extends [never] ? T : NullableKeys<T, K>
  *
  * @template T - The object type to transform
  * @template K - The paths to make nullable, using dot notation
+ * @template N - The nullability value to use: can be either `null` or `undefined`, `null` by default
  *
  * @example
  * type Input = {
@@ -88,8 +89,8 @@ type Recurse<T, K extends string> = [K] extends [never] ? T : NullableKeys<T, K>
  * //   f: string | null;
  * // }
  */
-export type NullableKeys<T, K extends string> = {
-	[P in keyof T]: Recurse<T[P], SubPaths<K, P & string>> | (P extends K ? null : never);
+export type NullableKeys<T, K extends string, N extends null | undefined = null> = {
+	[P in keyof T]: Recurse<T[P], SubPaths<K, P & string>> | (P extends K ? N : never);
 };
 
 /**
