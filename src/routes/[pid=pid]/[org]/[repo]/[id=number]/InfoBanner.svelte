@@ -115,8 +115,12 @@
 						disabled={headRepo === undefined}
 						class="h-auto p-0 text-base text-foreground disabled:opacity-100"
 					>
-						{#if info.head.user.login === info.base.user.login}
+						{#if !info.head.user}
+							deleted:{info.head.ref}
+						{:else if info.head.user.login === info.base.user.login}
 							{info.head.ref}
+						{:else if !info.head.label}
+							deleted:{info.head.ref}
 						{:else}
 							{info.head.label}
 						{/if}

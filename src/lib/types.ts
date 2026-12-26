@@ -14,6 +14,85 @@ export type Entries<T> = {
 export type WithRequired<T, K extends keyof T> = T & { [P in K]-?: T[P] };
 
 /**
+ * Extracts what follows the prefix `P.` in each path of `K`.
+ * Paths that don't start with `P.` are discarded.
+ *
+ * @template K - The path, or union of paths, to extract from
+ * @template P - The first segment to match and strip
+ *
+ * @example
+ * type OutputOk = SubPaths<"a.b", "a">;
+ * //   ^? "b"
+ * type OutputKo = SubPaths<"f", "c">;
+ * //   ^? never
+ */
+type SubPaths<K extends string, P extends string> = K extends `${P}.${infer R}` ? R : never;
+
+/**
+ * Recursion helper for {@link NullableKeys}. Returns `T` unchanged when there are
+ * no paths left, otherwise applies {@link NullableKeys} to it.
+ * `K` is wrapped in a tuple to prevent distribution, so that `never` can be detected.
+ *
+ * @template T - The type of the property being visited
+ * @template K - The remaining paths, relative to `T`
+ *
+ * @example
+ * type Unchanged = Recurse<{ a: string }, never>;
+ * //   ^? { a: string }
+ * type Nullified = Recurse<{ a: string }, "a">;
+ * //   ^? { a: string | null }
+ *
+ * @example
+ * // A naive version of `Recurse` without tuple wrapping
+ * type Naive<T, K extends string> = K extends never ? T : NullableKeys<T, K>;
+ * type Input = { a: string; b: string };
+ *
+ * type Ok = Recurse<Input, "a" | "b">;
+ * // Result: { a: string | null; b: string | null }
+ * type Ko = Naive<Input, "a" | "b">;
+ * // Result: { a: string | null; b: string } | { a: string; b: string | null }
+ *
+ * type OkEmpty = Recurse<Input, never>;
+ * // Result: { a: string; b: string }
+ * type KoEmpty = Naive<Input, never>;
+ * // Result: never
+ */
+type Recurse<T, K extends string> = [K] extends [never] ? T : NullableKeys<T, K>;
+
+/**
+ * Makes the properties at the specified paths nullable, at any depth.
+ * Unknown paths are silently ignored, and paths cannot target properties of array elements.
+ *
+ * @template T - The object type to transform
+ * @template K - The paths to make nullable, using dot notation
+ *
+ * @example
+ * type Input = {
+ *   a: string;
+ *   b: number;
+ *   c: {
+ *     d: string;
+ *     e: boolean;
+ *   };
+ *   f: string | null;
+ * };
+ *
+ * type Output = NullableKeys<Input, "a" | "c" | "c.e">;
+ * // Result: {
+ * //   a: string | null;
+ * //   b: number;
+ * //   c: {
+ * //     d: string;
+ * //     e: boolean | null;
+ * //   } | null;
+ * //   f: string | null;
+ * // }
+ */
+export type NullableKeys<T, K extends string> = {
+	[P in keyof T]: Recurse<T[P], SubPaths<K, P & string>> | (P extends K ? null : never);
+};
+
+/**
  * A basic "string.replaceAll()" with TypeScript types.
  * Not exported, local utility.
  */
