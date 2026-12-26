@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@fontsource/dm-serif-display':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/pretendard':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@icons-pack/svelte-simple-icons':
         specifier: ^7.2.0
         version: 7.2.0(@sveltejs/kit@3.7.0(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.63.0(@typescript-eslint/types@8.77.0))(vite@8.4.6))(svelte@5.63.0(@typescript-eslint/types@8.77.0))(typescript@6.0.3)(vite@8.4.6))(svelte@5.63.0(@typescript-eslint/types@8.77.0))
@@ -403,11 +403,11 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource/dm-serif-display@5.3.1':
-    resolution: {integrity: sha512-+Vq8Hb+npY4D/b2kgYMCBFuaMYHM0zfZy/rAdZ032qbt/RHCuvXfEYVbyF7OgK3oq2WaO5ZPf6lnxZUahZnG0w==}
+  '@fontsource/dm-serif-display@6.0.0':
+    resolution: {integrity: sha512-FCD8QZ3yBwDiQLBWAHHm0lwkYCa5zsK4C9xI8SWfWTFPKn1hkMuTfYryQhQOABJYSYxwx9xfsPfy9niGy/B3zg==}
 
-  '@fontsource/pretendard@5.3.1':
-    resolution: {integrity: sha512-UuDZJ+JWu3fFg3jQtmFxDk2J7aLn+N4c0/MxIMogI7mK4URoXt7/qcUIq1hA4CSooNkeezS/KIr+jvvx/sE6vg==}
+  '@fontsource/pretendard@6.0.0':
+    resolution: {integrity: sha512-SAgFCYaEo4CqL2VsOvtxYZtFujXUNKQB5DnlbLCqGWem/bm/Ub5OlsXZIQzn3w2Al7jhKwBki+Xw/K286YTOww==}
 
   '@grpc/grpc-js@1.14.7':
     resolution: {integrity: sha512-W4W/fcBMGRVtG6dW2c7cw2mnpS3hvbBd+oQXjh2iYFTZDk1JJmcNqkM5KSaPubQpamlUUurrlb7G1s9NJeERmQ==}
@@ -3475,9 +3475,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource/dm-serif-display@5.3.1': {}
+  '@fontsource/dm-serif-display@6.0.0': {}
 
-  '@fontsource/pretendard@5.3.1': {}
+  '@fontsource/pretendard@6.0.0': {}
 
   '@grpc/grpc-js@1.14.7':
     dependencies:
