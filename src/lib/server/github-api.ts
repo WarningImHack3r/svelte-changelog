@@ -146,6 +146,10 @@ export type DiscussionComment = {
 	TeamDiscussionComment,
 	"node_id" | "html_url" | "created_at" | "updated_at" | "body" | "reactions"
 >;
+type GitTree = NullableKeys<
+	Awaited<ReturnType<InstanceType<typeof Octokit>["rest"]["git"]["getTree"]>>["data"],
+	"tree"
+>;
 
 export type LinkedItem = {
 	html_url: string;
@@ -1001,7 +1005,7 @@ export class GitHubAPI {
 			this.#getRepoKey(owner, repo, "descriptions")
 		)({
 			fn: async () => {
-				const { data: allFiles } = await this.#request(
+				const { data: allFiles } = await this.#request<OctokitResponse<GitTree>>(
 					kit =>
 						kit.rest.git.getTree({
 							owner,
@@ -1012,15 +1016,16 @@ export class GitHubAPI {
 					createOctokitResponse(gitTree)
 				);
 
-				const allPackageJson = allFiles.tree
-					.map(({ path }) => path)
-					.filter(
-						path =>
-							!path.includes("/test/") &&
-							!path.includes("/tests/") &&
-							!path.includes("/e2e-tests/") &&
-							(path === "package.json" || path.endsWith("/package.json"))
-					);
+				const allPackageJson =
+					allFiles.tree
+						?.map(({ path }) => path)
+						.filter(
+							path =>
+								!path.includes("/test/") &&
+								!path.includes("/tests/") &&
+								!path.includes("/e2e-tests/") &&
+								(path === "package.json" || path.endsWith("/package.json"))
+						) ?? [];
 
 				const descriptions = new Map<string, string>();
 				/*
