@@ -72,22 +72,31 @@
 
 	/*
 	 * View Transitions API
-	 * https://svelte.dev/blog/view-transitions
+	 * https://svelte.dev/blog/view-transitions#Getting-started-with-view-transitions
 	 */
-	onNavigate(({ complete, shallow, type }) => {
-		if (shallow && type === "goto") return;
+	onNavigate(({ complete, shallow, type, willUnload }) => {
+		if (
+			(shallow && type === "goto") ||
+			willUnload /* `complete` never resolves with `willUnload` */
+		)
+			return;
 		if (document.startViewTransition === undefined) return;
 
-		return new Promise(resolve =>
-			document.startViewTransition(async () => {
-				try {
+		return new Promise(resolve => {
+			try {
+				document.startViewTransition(async () => {
 					resolve();
-					await complete;
-				} catch {
-					// sad :(
-				}
-			})
-		);
+					try {
+						await complete;
+					} catch {
+						// navigation failed or aborted
+					}
+				});
+			} catch {
+				// view transition error, fallback to not using it
+				resolve();
+			}
+		});
 	});
 	function withViewTransition(callback: () => void, ...types: string[]) {
 		if (document.startViewTransition === undefined) {
@@ -97,8 +106,12 @@
 		try {
 			document.startViewTransition({ update: callback, types });
 		} catch {
-			// Level 1 browsers don't support the options-object form
-			document.startViewTransition(callback);
+			try {
+				// Level 1 browsers don't support the options-object form
+				document.startViewTransition(callback);
+			} catch {
+				callback();
+			}
 		}
 	}
 	function setMode(mode: Mode) {
