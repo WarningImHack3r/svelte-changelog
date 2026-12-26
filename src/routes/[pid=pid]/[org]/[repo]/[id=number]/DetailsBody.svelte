@@ -18,7 +18,7 @@
 	type Props = {
 		body?: string | null | undefined;
 		currentRepo: { owner: string; name: string };
-		renderSlug?: boolean;
+		renderSlug?: boolean | ((element: keyof RemoveIndexSignature<SvelteHTMLElements>) => boolean);
 		reactions?: JSONCompatible<GitHubRelease["reactions"]> | undefined;
 		reactionItemUrl?: string;
 		class?: ClassValue;
@@ -38,7 +38,9 @@
 	heading: ConditionalKeys<RemoveIndexSignature<SvelteHTMLElements>, `h${number}`>,
 	{ children, id, class: className, ...props }: HTMLAttributes<HTMLHeadingElement>
 )}
-	{let shouldRender = $derived(!!id && renderSlug)}
+	{let shouldRender = $derived(
+		!!id && (typeof renderSlug === "function" ? renderSlug(heading) : renderSlug)
+	)}
 	<svelte:element
 		this={heading}
 		id={shouldRender ? id : undefined}

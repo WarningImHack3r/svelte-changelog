@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { flip } from "svelte/animate";
 	import type { ClassValue } from "svelte/elements";
 	import { resolve } from "$app/paths";
 	import { page } from "$app/state";
@@ -149,14 +150,17 @@
 								<!-- Sub-items -->
 								{#each sortedPackages as { pkg } (pkg.name)}
 									{let linkedBadgeData = $derived(getBadgeDataFromRecord(otherReleases, pkg.name))}
-									<li class="group inline-flex w-full gap-1">
+									<li class="group inline-flex w-full gap-1" animate:flip={{ duration: 150 }}>
 										<Toggle
 											aria-label={
 												pinnedROProxy.has(pkg.name) ? `Unpin ${pkg.name}` : `Pin ${pkg.name}`
 											}
 											size="sm"
 											pressed={pinnedROProxy.has(pkg.name)}
-											class="me-0.5 h-auto min-w-0 shrink-0 px-0 hover:bg-inherit hover:text-inherit hover:opacity-100 data-[state=off]:opacity-20 data-[state=off]:group-hover:opacity-50 data-[state=on]:*:fill-amber-500 data-[state=on]:*:stroke-amber-500 hover:data-[state=on]:*:fill-amber-500/30"
+											class={[
+												"me-0.5 h-auto min-w-0 shrink-0 px-0 hover:bg-inherit data-[state=off]:opacity-20 data-[state=off]:group-hover:opacity-50 data-[state=on]:*:fill-amber-500 data-[state=on]:*:stroke-amber-500 hover:text-inherit hover:opacity-100 hover:data-[state=on]:*:fill-amber-500/30",
+												headless && "data-[state=on]:bg-inherit"
+											]}
 											onPressedChange={pressed => {
 												if (pressed) {
 													if (!pinnedROProxy.has(pkg.name)) pinnedPackages.current.push(pkg.name);

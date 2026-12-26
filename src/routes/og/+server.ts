@@ -1,9 +1,9 @@
 import { render } from "svelte/server";
 import { dev } from "$app/env";
 import { read } from "$app/server";
-import DMSerifDisplay from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff";
-import Pretendard from "@fontsource/pretendard/files/pretendard-latin-400-normal.woff";
-import PretendardSemibold from "@fontsource/pretendard/files/pretendard-latin-600-normal.woff";
+import DMSerifDisplay from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2";
+import Pretendard from "@fontsource/pretendard/files/pretendard-latin-400-normal.woff2";
+import PretendardSemibold from "@fontsource/pretendard/files/pretendard-latin-600-normal.woff2";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 import { html } from "satori-html";

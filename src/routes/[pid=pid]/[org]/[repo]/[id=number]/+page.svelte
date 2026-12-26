@@ -113,7 +113,9 @@
 			inline
 			class="prose-xl text-2xl text-foreground group-hover:underline xs:prose-2xl xs:text-3xl"
 		/>
-		<span class="ml-1 font-light text-muted-foreground group-hover:underline">#{info.number}</span>
+		<span class="ml-1 font-light text-muted-foreground group-hover:underline">
+			{metadata.org}/{metadata.repo}#{info.number}
+		</span>
 	</a>
 </h2>
 
@@ -215,7 +217,10 @@
 				owner: metadata.org,
 				name: metadata.repo
 			}}
-			renderSlug={metadata.type === "discussions"}
+			renderSlug={element =>
+				metadata.type === "discussions" ||
+				(metadata.type === "pull" && ["h1", "h2"].includes(element))
+			}
 			reactions={"reactions" in info ? info.reactions : undefined}
 			reactionItemUrl={info.html_url}
 			class="bg-muted/30 p-4"
