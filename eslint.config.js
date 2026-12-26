@@ -75,32 +75,7 @@ export default defineConfig(
 				}
 			],
 			"@typescript-eslint/consistent-type-definitions": "off", // stylistic rule to be consistent between `type` or `interface`, unwanted
-			"@typescript-eslint/prefer-nullish-coalescing": ["error", { ignorePrimitives: true }], // stylistic rule, smarter on primitives
-			/*
-			 * everything below is enabled by type-checked linting, but disabled because it's not smart enough to use Svelte's
-			 * zero-effort type-safety nor snippets rendering
-			 */
-			"@typescript-eslint/no-confusing-void-expression": "off",
-			"@typescript-eslint/no-redundant-type-constituents": "off", // would've been nice to have :(
-			"@typescript-eslint/no-unnecessary-condition": "off",
-			"@typescript-eslint/no-unnecessary-type-arguments": "off", // almost always wrong on runes for some reason
-			"@typescript-eslint/no-useless-default-assignment": "off", // breaks with $bindable()
-			"@typescript-eslint/no-unsafe-argument": "off",
-			"@typescript-eslint/no-unsafe-assignment": "off",
-			"@typescript-eslint/no-unsafe-call": "off",
-			"@typescript-eslint/no-unsafe-member-access": "off",
-			"@typescript-eslint/no-unsafe-return": "off",
-			"@typescript-eslint/restrict-template-expressions": [
-				"error",
-				{
-					allow: [{ name: ["Error", "URL", "URLSearchParams"], from: "lib" }],
-					allowAny: true, // won't happen, but necessary
-					allowBoolean: true,
-					allowNullish: false, // only one tweaked
-					allowNumber: true,
-					allowRegExp: true
-				}
-			]
+			"@typescript-eslint/prefer-nullish-coalescing": ["error", { ignorePrimitives: true }] // stylistic rule, smarter on primitives
 		}
 	},
 	prettierConfig,
