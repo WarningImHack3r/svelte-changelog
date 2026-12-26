@@ -5,6 +5,7 @@
 	import { animatedClasses } from "#lib/components/AnimatedButton.svelte";
 	import GHBadge from "#lib/components/GHBadge.svelte";
 	import MarkdownRenderer, { Transparent } from "#lib/components/MarkdownRenderer.svelte";
+	import * as Avatar from "#lib/components/ui/avatar/index.ts";
 	import { buttonVariants } from "#lib/components/ui/button/index.ts";
 	import * as Dialog from "#lib/components/ui/dialog/index.ts";
 	import { Separator } from "#lib/components/ui/separator/index.ts";
@@ -143,17 +144,45 @@
 					<MarkdownRenderer markdown={item.title} inline class="text-foreground" />
 					<span class="text-muted-foreground">#{item.number}</span>
 				</span>
-				<span class="text-sm italic sm:hidden text-nowrap">
-				    <span>{shortDateFormatter.format(createdAt)}</span>
-				    {#if isUpdated && isNew(lastUpdate)}
-						• <span class="font-semibold">updated {daysAgo(lastUpdate)}</span>
-					{/if}
+				<span class="text-sm inline-flex items-center sm:hidden">
+    				<span class="text-nowrap italic">
+    				    <span>{shortDateFormatter.format(createdAt)}</span>
+    				    {#if isUpdated && isNew(lastUpdate)}
+    						• <span class="font-semibold">updated {daysAgo(lastUpdate)}</span>
+    					{/if}
+    				</span>
+					{#if item.user}
+        				<Avatar.Root class="ml-2 size-4">
+        					<Avatar.Image
+        						src={item.user.avatar_url}
+        						alt={item.user.login}
+        						class="group-hover:opacity-75"
+        					/>
+        					<Avatar.Fallback>
+        						{item.user.login.charAt(0).toUpperCase()}
+        					</Avatar.Fallback>
+        				</Avatar.Root>
+                    {/if}
 				</span>
-				<span class="text-right hidden sm:inline text-nowrap">
-					{#if isUpdated && isNew(lastUpdate)}
-						<span class="italic font-semibold">updated {daysAgo(lastUpdate)}</span> •
-					{/if}
-					<span>{shortDateFormatter.format(createdAt)}</span>
+				<span class="text-right hidden sm:inline-flex items-center">
+    				{#if item.user}
+        				<Avatar.Root class="mr-2 size-4">
+        					<Avatar.Image
+        						src={item.user.avatar_url}
+        						alt={item.user.login}
+        						class="group-hover:opacity-75"
+        					/>
+        					<Avatar.Fallback>
+        						{item.user.login.charAt(0).toUpperCase()}
+        					</Avatar.Fallback>
+        				</Avatar.Root>
+                    {/if}
+                    <span class="inline text-nowrap">
+       					{#if isUpdated && isNew(lastUpdate)}
+      						<span class="italic font-semibold">updated {daysAgo(lastUpdate)}</span> •
+       					{/if}
+       					<span>{shortDateFormatter.format(createdAt)}</span>
+                    </span>
 				</span>
 			</div>
 			<MarkdownRenderer

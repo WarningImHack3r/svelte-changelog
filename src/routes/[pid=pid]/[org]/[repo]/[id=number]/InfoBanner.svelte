@@ -90,25 +90,37 @@
 			<!-- Branches (PRs) -->
 			{#if "base" in info}
 				<div class="flex items-center gap-2">
+					{let baseRepo = $derived(
+						info.base.repo ? `${info.base.repo.html_url}/tree/${info.base.ref}` : undefined
+					)}
 					<Button
 						variant="link"
-						href="{info.base.repo.html_url}/tree/{info.base.ref}"
-						rel="external"
-						target="_blank"
-						class="h-auto p-0 text-base text-foreground"
+						href={baseRepo}
+						rel={baseRepo ? "external" : undefined}
+						target={baseRepo ? "_blank" : undefined}
+						disabled={baseRepo === undefined}
+						class="h-auto p-0 text-base text-foreground disabled:opacity-100"
 					>
 						{info.base.ref}
 					</Button>
 					&lt;-
+					{let headRepo = $derived(
+						info.head.repo ? `${info.head.repo.html_url}/tree/${info.head.ref}` : undefined
+					)}
 					<Button
 						variant="link"
-						href="{info.head.repo.html_url}/tree/{info.head.ref}"
-						rel="external"
-						target="_blank"
-						class="h-auto p-0 text-base text-foreground"
+						href={headRepo}
+						rel={headRepo ? "external" : undefined}
+						target={headRepo ? "_blank" : undefined}
+						disabled={headRepo === undefined}
+						class="h-auto p-0 text-base text-foreground disabled:opacity-100"
 					>
-						{#if info.head.user.login === info.base.user.login}
+						{#if !info.head.user}
+							deleted:{info.head.ref}
+						{:else if info.head.user.login === info.base.user.login}
 							{info.head.ref}
+						{:else if !info.head.label}
+							deleted:{info.head.ref}
 						{:else}
 							{info.head.label}
 						{/if}

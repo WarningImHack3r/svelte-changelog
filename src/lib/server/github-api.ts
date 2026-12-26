@@ -20,13 +20,14 @@ import type {
 	ReactionContent,
 	ReferencedSubject
 } from "@octokit/graphql-schema";
+import type { OctokitResponse } from "@octokit/types";
 import { App, Octokit } from "octokit";
 import { type RedisClientType, type RedisJSON, createClient } from "redis";
 import parseChangelog from "#lib/changelog-parser.ts";
 import { ddebug, derror } from "#lib/logging.ts";
 import type { Repository } from "#lib/repositories.ts";
 import { stringifyError } from "#lib/strings.ts";
-import type { Issues, JSONCompatible, PID, Pulls } from "#lib/types.ts";
+import type { Issues, JSONCompatible, NullableKeys, PID, Pulls } from "#lib/types.ts";
 import {
 	commit,
 	createOctokitResponse,
@@ -79,7 +80,10 @@ export type IssueDetails = ItemDetails & {
 	linkedPrs: LinkedItem[];
 };
 
-export type PullRequest = Awaited<ReturnType<Pulls["get"]>>["data"];
+export type PullRequest = NullableKeys<
+	Awaited<ReturnType<Pulls["get"]>>["data"],
+	"head.label" | "head.repo" | "head.user" // handle deleted users/repos, incorrectly typed by Octokit
+>;
 export type ListedPullRequest = Awaited<ReturnType<Pulls["list"]>>["data"][number];
 export type PullRequestDetails = ItemDetails & {
 	info: PullRequest & Pick<Issue, "reactions">;
@@ -141,6 +145,10 @@ export type DiscussionComment = {
 } & Pick<
 	TeamDiscussionComment,
 	"node_id" | "html_url" | "created_at" | "updated_at" | "body" | "reactions"
+>;
+type GitTree = NullableKeys<
+	Awaited<ReturnType<InstanceType<typeof Octokit>["rest"]["git"]["getTree"]>>["data"],
+	"tree"
 >;
 
 export type LinkedItem = {
@@ -538,7 +546,7 @@ export class GitHubAPI {
 						kit => kit.rest.issues.get({ owner, repo, issue_number: id }),
 						createOctokitResponse(issue)
 					),
-					this.#request(
+					this.#request<OctokitResponse<PullRequest>>(
 						kit => kit.rest.pulls.get({ owner, repo, pull_number: id }),
 						createOctokitResponse(pr)
 					),
@@ -997,7 +1005,7 @@ export class GitHubAPI {
 			this.#getRepoKey(owner, repo, "descriptions")
 		)({
 			fn: async () => {
-				const { data: allFiles } = await this.#request(
+				const { data: allFiles } = await this.#request<OctokitResponse<GitTree>>(
 					kit =>
 						kit.rest.git.getTree({
 							owner,
@@ -1008,15 +1016,16 @@ export class GitHubAPI {
 					createOctokitResponse(gitTree)
 				);
 
-				const allPackageJson = allFiles.tree
-					.map(({ path }) => path)
-					.filter(
-						path =>
-							!path.includes("/test/") &&
-							!path.includes("/tests/") &&
-							!path.includes("/e2e-tests/") &&
-							(path === "package.json" || path.endsWith("/package.json"))
-					);
+				const allPackageJson =
+					allFiles.tree
+						?.map(({ path }) => path)
+						.filter(
+							path =>
+								!path.includes("/test/") &&
+								!path.includes("/tests/") &&
+								!path.includes("/e2e-tests/") &&
+								(path === "package.json" || path.endsWith("/package.json"))
+						) ?? [];
 
 				const descriptions = new Map<string, string>();
 				/*

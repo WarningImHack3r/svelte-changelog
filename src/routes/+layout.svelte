@@ -33,7 +33,7 @@
 		toggleMode as mwToggleMode,
 		userPrefersMode
 	} from "mode-watcher";
-	import { activeElement, PersistedState, PressedKeys } from "runed";
+	import { activeElement, IsDocumentVisible, PersistedState, PressedKeys } from "runed";
 	import { MetaTags, deepMerge } from "svelte-meta-tags";
 	import AnimatedButton from "#lib/components/AnimatedButton.svelte";
 	import MarkdownRenderer from "#lib/components/MarkdownRenderer.svelte";
@@ -72,22 +72,31 @@
 
 	/*
 	 * View Transitions API
-	 * https://svelte.dev/blog/view-transitions
+	 * https://svelte.dev/blog/view-transitions#Getting-started-with-view-transitions
 	 */
-	onNavigate(({ complete, shallow, type }) => {
-		if (shallow && type === "goto") return;
+	onNavigate(({ complete, shallow, type, willUnload }) => {
+		if (
+			(shallow && type === "goto") ||
+			willUnload /* `complete` never resolves with `willUnload` */
+		)
+			return;
 		if (document.startViewTransition === undefined) return;
 
-		return new Promise(resolve =>
-			document.startViewTransition(async () => {
-				try {
+		return new Promise(resolve => {
+			try {
+				document.startViewTransition(async () => {
 					resolve();
-					await complete;
-				} catch {
-					// sad :(
-				}
-			})
-		);
+					try {
+						await complete;
+					} catch {
+						// navigation failed or aborted
+					}
+				});
+			} catch {
+				// view transition error, fallback to not using it
+				resolve();
+			}
+		});
 	});
 	function withViewTransition(callback: () => void, ...types: string[]) {
 		if (document.startViewTransition === undefined) {
@@ -97,8 +106,12 @@
 		try {
 			document.startViewTransition({ update: callback, types });
 		} catch {
-			// Level 1 browsers don't support the options-object form
-			document.startViewTransition(callback);
+			try {
+				// Level 1 browsers don't support the options-object form
+				document.startViewTransition(callback);
+			} catch {
+				callback();
+			}
 		}
 	}
 	function setMode(mode: Mode) {
@@ -216,6 +229,7 @@
 	let isSnowTime = $derived(currentDate >= beginningDate && currentDate <= endingDate);
 	let isSnowEnabled = new PersistedState("snowlover", true);
 	let reduceMotion = new MediaQuery("prefers-reduced-motion: reduce");
+	let documentVisible = new IsDocumentVisible();
 
 	$effect(() => {
 		// News
@@ -233,7 +247,7 @@
 <ModeWatcher />
 {#if isSnowTime}
 	<Snowflakes
-		enabled={isSnowEnabled.current && !reduceMotion.current}
+		enabled={isSnowEnabled.current && documentVisible.current && !reduceMotion.current}
 		class="pointer-events-none fixed inset-0 -z-10 h-screen w-screen"
 	/>
 {/if}
@@ -331,7 +345,7 @@
 			<div class="flex flex-1 items-center justify-end gap-2 sm:gap-4">
 				<nav class="flex items-center gap-1">
 					{#if isSnowTime}
-						<Tooltip.Provider disabled={!reduceMotion.current}>
+						<Tooltip.Provider>
 							<Tooltip.Root delayDuration={300}>
 								<Tooltip.Trigger>
 									{#snippet child({ props })}
@@ -352,8 +366,14 @@
 									class="border bg-popover text-popover-foreground"
 									arrowClasses="bg-popover border-b border-r"
 								>
-									You can't control the snow as you prefer reduced motion. As a result, snow is
-									disabled.
+									{#if reduceMotion.current}
+										You can't {isSnowEnabled.current ? "see" : "enable"} the snow as you prefer
+										reduced motion.
+									{:else}
+										{isSnowEnabled.current ? "Disable" : "Enable"} snow{isSnowEnabled.current
+											? " :("
+											: "!"}
+									{/if}
 								</Tooltip.Content>
 							</Tooltip.Root>
 						</Tooltip.Provider>
