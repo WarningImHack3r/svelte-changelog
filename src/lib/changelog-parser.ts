@@ -165,13 +165,11 @@ function pushCurrent(data: ProcessingData) {
 function clean(str: string) {
 	if (!str) return "";
 
-	return (
-		str
-			// trim
-			.trim()
-			// remove leading newlines
-			.replace(new RegExp("[" + EOL + "]*"), "")
-			// remove trailing newlines
-			.replace(new RegExp("[" + EOL + "]*$"), "")
-	);
+	return str
+		// trim
+		.trim()
+		// remove leading newlines
+		.replace(new RegExp("[" + EOL + "]*"), "")
+		// remove trailing newlines
+		.replace(new RegExp("[" + EOL + "]*$"), "");
 }
