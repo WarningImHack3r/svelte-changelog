@@ -1,22 +1,23 @@
 import { error } from "@sveltejs/kit";
+import { getRequestEvent, query } from "$app/server";
+import * as v from "valibot";
 import { siteName } from "#lib/properties.ts";
-import { tagResponse } from "#lib/server/cache.ts";
 import { discoverer } from "#lib/server/package-discoverer.ts";
 import { ALL_SLUG } from "#lib/types.ts";
-import { getPackageReleases, getPackagesReleases } from "../releases";
-import type { PageServerLoad } from "./$types";
+import { getPackageReleases, getPackagesReleases } from "./releases";
 
-export const load: PageServerLoad = async ({
-	params: { package: slugPackage },
-	setHeaders,
-	locals
-}) => {
+export const getRouteReleases = query(v.optional(v.string()), async slugPackage => {
+	if (!slugPackage) error(400, "No package provided to get its releases");
+	const { locals } = getRequestEvent();
 	// 1. Get all the discovered packages
 	const categorizedPackages = await discoverer.getOrDiscoverCategorized();
 
 	// 1.5. Return a set for all the packages
-	if (slugPackage.localeCompare(ALL_SLUG, undefined, { sensitivity: "base" }) === 0) {
-		await tagResponse(setHeaders, "all-packages");
+	if (
+		slugPackage.localeCompare(ALL_SLUG, undefined, {
+			sensitivity: "base"
+		}) === 0
+	) {
 		return {
 			currentPackage: {
 				category: {
@@ -37,12 +38,11 @@ export const load: PageServerLoad = async ({
 	// 1.625. Return a set for categories
 	for (const { category, packages } of categorizedPackages) {
 		if (packages.length < 2) continue; // categories with 1 package are not visitable
-		if (slugPackage.localeCompare(category.slug, undefined, { sensitivity: "base" }) === 0) {
-			await tagResponse(
-				setHeaders,
-				"all-packages",
-				...packages.map(({ pkg }) => `package-${pkg.name.toLowerCase()}`)
-			);
+		if (
+			slugPackage.localeCompare(category.slug, undefined, {
+				sensitivity: "base"
+			}) === 0
+		) {
 			return {
 				currentPackage: {
 					category,
@@ -68,7 +68,9 @@ export const load: PageServerLoad = async ({
 		.map(({ pkg }) => pkg.name);
 	const exists = knownPackages.some(
 		knownPackage =>
-			knownPackage.localeCompare(slugPackage, undefined, { sensitivity: "base" }) === 0
+			knownPackage.localeCompare(slugPackage, undefined, {
+				sensitivity: "base"
+			}) === 0
 	);
 	if (!exists) error(404, `Unknown package "${slugPackage}"`);
 
@@ -80,10 +82,7 @@ export const load: PageServerLoad = async ({
 	);
 	if (!packageReleases) error(404, `Unable to retrieve releases for ${slugPackage}`);
 
-	// Cache management
-	await tagResponse(setHeaders, "all-packages", `package-${slugPackage.toLowerCase()}`); // no need to add it for `/all` as we won't invalidate it manually (for now)
-
 	// 3. Return the data
 	const { releasesRepo: currentPackage, releases } = packageReleases;
 	return { currentPackage, releases };
-};
+});

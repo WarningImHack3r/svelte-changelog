@@ -10,7 +10,7 @@ import {
 } from "#lib/properties.ts";
 import { discoverer } from "#lib/server/package-discoverer.ts";
 import { ALL_SLUG } from "#lib/types.ts";
-import { getPackageReleases, getPackagesReleases } from "../releases";
+import { getPackageReleases, getPackagesReleases } from "../../releases";
 
 const dottedAlphaNumRegex = /[A-z\d]+\.[A-z\d]+$/;
 /**

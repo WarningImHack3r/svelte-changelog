@@ -1,9 +1,10 @@
 import { redirect } from "@sveltejs/kit";
 import { resolve } from "$app/paths";
 import type { PageServerLoad } from "./$types";
+import { getDisplayablePackages } from "./packages.remote";
 
-export const load: PageServerLoad = async ({ parent }) => {
-	const { displayablePackages } = await parent();
+export const load: PageServerLoad = async () => {
+	const displayablePackages = await getDisplayablePackages();
 	const firstCategory = displayablePackages[0];
 	if (!firstCategory) redirect(307, resolve("packages"));
 	const firstPackage = firstCategory.packages[0];
